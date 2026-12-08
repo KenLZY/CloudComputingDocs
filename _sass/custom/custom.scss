@@ -50,3 +50,33 @@ mjx-container[display="true"] {
 // Make the light-grey "Worked example" callout title readable
 .main-content .example::before,
 .main-content .example-title { color: $grey-dk-100 !important; }
+
+// ---------- Light / dark toggle ----------
+.theme-toggle {
+  margin: auto 1rem auto 0.5rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  font-family: inherit;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid $border-color;
+  background: transparent;
+  color: inherit;
+}
+.theme-toggle:hover { border-color: $link-color; color: $link-color; }
+.main-header { display: flex; align-items: center; }
+.main-header .search { flex: 1 1 auto; }
+
+// Figures and Mermaid diagrams are drawn with dark ink: give them a light card in dark mode
+html[data-theme="dark"] .main-content img,
+html[data-theme="dark"] .main-content pre.mermaid,
+html[data-theme="dark"] .main-content .language-mermaid {
+  background: #f5f6fa !important;
+  border-radius: 6px;
+  padding: 0.75rem;
+}
+html[data-theme="dark"] .main-content .figcap { color: #b5b0c2; }
+html[data-theme="dark"] .main-content .example::before,
+html[data-theme="dark"] .main-content .example-title { color: #d0cde0 !important; }
