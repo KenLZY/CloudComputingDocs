@@ -46,3 +46,7 @@ mjx-container[display="true"] {
   overflow-x: auto;
 }
 .main-content pre.mermaid svg { max-width: 100%; height: auto; }
+
+// Make the light-grey "Worked example" callout title readable
+.main-content .example::before,
+.main-content .example-title { color: $grey-dk-100 !important; }
