@@ -131,15 +131,15 @@ The standard interface between host and controller inside a device:
 
 ```mermaid
 flowchart LR
-  subgraph SEN["Sensor"]
+  subgraph SEN["Sensor builds the message"]
     direction TB
-    A1["ATT notification<br/>1B 02 80 00 48"] --> L1["L2CAP: + length, CID 0x0004<br/>05 00 04 00 …"] --> H1["HCI data"] --> C1["Controller"]
+    A1["ATT notification<br/>1B 02 80 00 48"] --> L1["L2CAP adds length + CID 0x0004<br/>05 00 04 00 1B 02 80 00 48"] --> H1["HCI data → controller"]
   end
-  subgraph PH["Phone"]
+  subgraph PH["Phone recovers the reading"]
     direction TB
-    C2["Controller"] --> H2["HCI data"] --> L2["L2CAP: read CID 0x0004<br/>strip header"] --> A2["ATT → app shows 72 bpm"]
+    H2["controller → HCI data"] --> L2["L2CAP reads CID 0x0004<br/>strips header"] --> A2["ATT payload → app shows 72 bpm"]
   end
-  C1 -- "radio packet" --> C2
+  SEN == "radio packet" ==> PH
 ```
 
 

@@ -101,19 +101,11 @@ docker run --name container_B -c 512  ubuntu
 > **cgroups implement resource limits. Namespaces implement resource isolation.**
 
 ```mermaid
-flowchart TB
-  K["Host Linux kernel"]
-  K --> CG["cgroups: how much a process can use<br/>/sys/fs/cgroup"]
-  K --> NS["namespaces: what a process can see"]
-  CG --> M["memory: -m, --memory-swap"]
-  CG --> CPU["cpu: --cpu-shares"]
-  CG --> IO["blkio: --blkio-weight, bps, iops"]
-  NS --> N1["mnt"]
-  NS --> N2["pid"]
-  NS --> N3["net"]
-  NS --> N4["uts"]
-  NS --> N5["user"]
-  NS --> N6["ipc"]
+flowchart LR
+  K["Host Linux kernel"] --> CG["cgroups<br/>how much a process can use<br/>(/sys/fs/cgroup)"]
+  K --> NS["namespaces<br/>what a process can see"]
+  CG --> L["memory: -m, --memory-swap<br/>cpu: --cpu-shares<br/>blkio: --blkio-weight, bps, iops"]
+  NS --> V["mnt · pid · net<br/>uts · user · ipc"]
 ```
 
 

@@ -200,16 +200,13 @@ Train a compact **student** to match a larger **teacher's class probabilities** 
 
 ```mermaid
 flowchart LR
-  X["Input window"] --> TCH["Teacher<br/>(large, frozen)"]
-  X --> STU["Student<br/>(small, trained)"]
-  TCH --> SOFT["Soft targets<br/>80 / 15 / 5 %"]
-  Y["True label"] --> LL["Label loss"]
-  STU --> LL
-  STU --> DL["Distillation loss"]
-  SOFT --> DL
-  LL --> SUM["label loss + λ · distillation loss"]
-  DL --> SUM
-  SUM -- "update student only" --> STU
+  X["Input window"] --> TCH["Teacher<br/>large, frozen"] --> SOFT["Soft targets<br/>80 / 15 / 5 %"] --> DL["Distillation loss"]
+  X --> STU["Student<br/>small, trained"] --> P["Student<br/>probabilities"]
+  P --> DL
+  P --> LL["Label loss"]
+  Y["True label"] --> LL
+  DL --> SUM["label loss + λ · distillation loss<br/>→ update student weights only"]
+  LL --> SUM
 ```
 
 

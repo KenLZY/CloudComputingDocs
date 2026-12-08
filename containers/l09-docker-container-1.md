@@ -86,13 +86,12 @@ Docker **reuses existing layers by default**. If you build a second Dockerfile t
 
 ```mermaid
 flowchart TB
-  A["FROM ubuntu"] --> B["RUN apt-get update && install vim"]
-  B --> C["RUN install curl"]
-  C --> D["COPY app/ /app"]
-  A -.- A2["cached"]
-  B -.- B2["cached"]
-  C -.- C2["cached"]
-  D -.- D2["changed → rebuild this<br/>and every step after"]
+  A["FROM ubuntu<br/>✓ cached"] --> B["RUN apt-get update && install vim<br/>✓ cached"]
+  B --> C["RUN install curl<br/>✓ cached"]
+  C --> D["COPY app/ /app<br/>✗ changed: rebuild"]
+  D --> E["CMD ...<br/>✗ rebuilt too: everything after a change"]
+  style D fill:#fbe0e0,stroke:#dd2e2e
+  style E fill:#fbe0e0,stroke:#dd2e2e
 ```
 
 

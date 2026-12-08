@@ -40,17 +40,17 @@ Serial I/O peripherals (UART, I²C, SPI), the CAN bus, and PWM.
 
 ```mermaid
 flowchart LR
-  subgraph S["Simplex"]
+  subgraph F["Full-duplex"]
     direction LR
-    A1["Tx"] --> B1["Rx"]
+    A3["Tx/Rx"] <== "both at once" ==> B3["Tx/Rx"]
   end
   subgraph H["Half-duplex"]
     direction LR
     A2["Tx/Rx"] <-. "one way at a time" .-> B2["Tx/Rx"]
   end
-  subgraph F["Full-duplex"]
+  subgraph S["Simplex"]
     direction LR
-    A3["Tx/Rx"] <== "both at once" ==> B3["Tx/Rx"]
+    A1["Tx"] --> B1["Rx"]
   end
 ```
 

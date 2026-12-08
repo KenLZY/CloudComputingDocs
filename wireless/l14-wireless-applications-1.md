@@ -50,13 +50,14 @@ Wireless sensing works through **radio reflections**: an anchor transmits, the t
 A **shared radio source** feeds the transmit chain and is also the reference the receiver compares the echo against.
 
 ```mermaid
-flowchart LR
-  SRC["Radio source"] --> TXC["Form waveform<br/>+ amplify"] --> TXA["Tx antenna"]
+flowchart TB
+  SRC["Radio source"] --> TXC["Transmit chain:<br/>form waveform, amplify"]
+  TXC --> TXA["Tx antenna"]
   TXA -. "radio wave" .-> TGT(("Target"))
   TGT -. "echo" .-> RXA["Rx antenna"]
-  RXA --> RXC["Amplify +<br/>compare with source"]
-  SRC -- "reference" --> RXC
-  RXC --> DSP["Sample + estimate:<br/>range, velocity, angle"]
+  RXA --> RXC["Receive chain:<br/>amplify, compare with source"]
+  SRC -- "reference copy" --> RXC
+  RXC --> DSP["Digital processing:<br/>range, velocity, angle"]
 ```
 
 
