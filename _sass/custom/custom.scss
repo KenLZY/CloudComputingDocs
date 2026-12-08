@@ -47,9 +47,9 @@ mjx-container[display="true"] {
 }
 .main-content pre.mermaid svg { max-width: 100%; height: auto; }
 
-// Make the light-grey "Worked example" callout title readable
-.main-content .example::before,
-.main-content .example-title { color: $grey-dk-100 !important; }
+// Make the light-grey "Worked example" callout title readable (light mode)
+html:not([data-theme="dark"]) .main-content .example::before,
+html:not([data-theme="dark"]) .main-content .example-title { color: $grey-dk-100 !important; }
 
 // ---------- Light / dark toggle ----------
 .theme-toggle {
@@ -78,25 +78,9 @@ html[data-theme="dark"] .main-content .language-mermaid {
   padding: 0.75rem;
 }
 html[data-theme="dark"] .main-content .figcap { color: #b5b0c2; }
-html[data-theme="dark"] .main-content .example::before,
-html[data-theme="dark"] .main-content .example-title { color: #d0cde0 !important; }
 
 // ---------- Dark-mode readability fixes ----------
 html[data-theme="dark"] .main-content .fs-5.fw-300 { color: #b9b4c8; }
-
-// Callout titles are drawn with ::before in a dark shade; lighten them in dark mode
-html[data-theme="dark"] .main-content .objectives::before,
-html[data-theme="dark"] .main-content .key::before,
-html[data-theme="dark"] .main-content .formula::before,
-html[data-theme="dark"] .main-content .example::before,
-html[data-theme="dark"] .main-content .exam::before,
-html[data-theme="dark"] .main-content .warning::before,
-html[data-theme="dark"] .main-content .objectives-title,
-html[data-theme="dark"] .main-content .key-title,
-html[data-theme="dark"] .main-content .formula-title,
-html[data-theme="dark"] .main-content .example-title,
-html[data-theme="dark"] .main-content .exam-title,
-html[data-theme="dark"] .main-content .warning-title { color: #e6e3f0 !important; }
 
 // Rendered Mermaid diagrams (any element Mermaid draws) get the light card too
 html[data-theme="dark"] .main-content svg[aria-roledescription],

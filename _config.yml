@@ -27,7 +27,6 @@ nav_external_links: []
 
 footer_content: "Notes compiled from the 50.046 lecture slides (Assoc. Prof. Jihong Park, Asst. Prof. Seungnyun Kim). For revision only. Built with <a href=\"https://just-the-docs.com\">Just the Docs</a>."
 
-callouts_level: quiet
 callouts:
   objectives:
     title: Learning objectives

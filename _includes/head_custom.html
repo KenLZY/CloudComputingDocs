@@ -16,7 +16,7 @@
     function apply(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       var link = document.querySelector('link[rel="stylesheet"][href*="just-the-docs-"]');
-      if (link) link.setAttribute("href", cssBase + theme + ".css");
+      if (link) link.setAttribute("href", cssBase + theme + ".css?v={{ site.time | date: '%s' }}");
       var btn = document.getElementById("theme-toggle");
       if (btn) {
         btn.textContent = theme === "dark" ? "☀ Light" : "☾ Dark";
