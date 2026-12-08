@@ -2,16 +2,16 @@
 layout: default
 title: "L2 · Embedded Devices I"
 parent: Embedded Systems
-nav_order: 2
+nav_order: 1
 ---
 
 # L2 · Embedded Devices I
 {: .no_toc }
 
 Processors, computer architecture, memory, and a first look at I/O, using the ESP32 as the running example.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -61,6 +61,9 @@ A **bus** is the communication system that moves data between components. There 
 - **von Neumann**: one memory holds both instructions and data, with **a single set** of address/data buses between processor and memory.
 - **Harvard** (named after the Harvard Mark I): **separate** memories for instructions and data, with **two sets** of buses, which gives **greater memory bandwidth** because an instruction fetch and a data access can happen at the same time.
 
+{% include fig.html src="l02-vonneumann-harvard.svg" caption="von Neumann shares one memory and bus; Harvard splits instruction and data paths." %}
+
+
 ### Classification 2: instruction set architecture (ISA)
 
 | RISC (Reduced Instruction Set Computer) | CISC (Complex Instruction Set Computer) |
@@ -88,6 +91,9 @@ The MakePython ESP32 board in the course kit shows four levels of integration:
 | 1 | **ESP32-D0WD chip** (System-on-a-Chip, SoC) | Espressif, TSMC 40 nm, 5 mm × 5 mm, ~US$1 |
 | 2 | **ESP32-WROVER-B module** (System-on-Module, SoM) | 31.4 × 18 mm, ~US$5; adds 4 MB SPI flash, 8 MB PSRAM, 40 MHz crystal, PCB antenna |
 | 3 | **MakePython development board** | Makerfabs, 70 × 32.6 mm, ~US$15; adds 1.3-inch OLED, USB, pin headers |
+
+{% include fig.html src="l02-esp32-levels.svg" caption="The four integration levels of the course's ESP32 board, from CPU core to development board." %}
+
 
 Pin counts shrink as you go up: the SoC has 49 pins, the WROVER module 39, the MakePython board 32. Pins can be **reused** (multiplexed) for different functions.
 
@@ -174,6 +180,9 @@ ROM was traditionally non-volatile and read-only. Modern variants are rewritable
 >
 > The on-chip memory is **24× faster**. The slides ask: *how do we hide this gap?* → **cache**.
 
+{% include fig.html src="l02-bandwidth.svg" caption="Internal SRAM vs QSPI-attached flash/PSRAM bandwidth." %}
+
+
 ### Memory address map (key ranges)
 
 Data bus:
@@ -201,6 +210,17 @@ Data/instruction: `0x5000_0000`–`0x5000_1FFF`, 8 KB RTC SLOW.
 > SRAM1 appears on **both** the data bus and the instruction bus (at different addresses). That is how a Harvard machine can still treat the same physical RAM as code or data.
 
 ### Why cache? (IROM — code executed from flash)
+
+```mermaid
+flowchart LR
+  CPU["CPU instruction fetch<br/>0x400D_0000+"] --> C{"Hit in 2 × 32 KB<br/>SRAM0 cache?"}
+  C -- "yes: 960 MB/s path" --> R["Instruction returned"]
+  C -- "no" --> MMU["Flash MMU maps<br/>virtual → flash address"]
+  MMU --> F["External QSPI flash<br/>40 MB/s"]
+  F -->|"fill cache line"| C
+```
+<p class="figcap">Code placed in flash runs through the flash MMU and a small SRAM cache, so most fetches stay fast.</p>
+
 
 Internal memory may be too small for a large program, so code that is not explicitly placed in IRAM or RTC memory lives in **external flash**. The ESP-IDF maps flash into the `0x400D_0000`–`0x4040_0000` region using the **flash MMU** (set up by the second-stage bootloader). Accesses to that region are **transparently cached** in two 32 KB blocks of SRAM0 at `0x4007_0000`–`0x4008_0000`, so the CPU does not feel the 24× speed drop on every instruction fetch.
 

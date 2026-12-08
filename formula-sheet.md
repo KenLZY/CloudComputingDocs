@@ -9,9 +9,9 @@ permalink: /formula-sheet
 {: .no_toc }
 
 Every formula and rule of thumb from the module on one page. Each section links to the lecture it comes from.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC

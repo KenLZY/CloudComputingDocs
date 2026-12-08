@@ -9,9 +9,9 @@ nav_order: 3
 {: .no_toc }
 
 Ultra-wideband ranging: cross-correlation timing, why bandwidth sets resolution, the SP1 packet, and single- and double-sided two-way ranging.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -74,6 +74,9 @@ $$ C[k] = \sum_n p[n]\, r[n + k] $$
 
 ### First arrival from the correlation curve
 
+{% include fig.html src="l13-correlation.svg" caption="The direct path is the earliest peak above threshold, even when a reflection is also strong." %}
+
+
 - Set a **detection threshold** (e.g. 1.2) = minimum score for accepting a peak.
 - The **earliest peak above the threshold** is the arrival estimate, **not** the largest peak (a reflection can be stronger when the direct path is partly blocked).
 - 10 ns receive − 0 ns transmit = 10 ns ToF → ≈ 3 m.
@@ -93,6 +96,9 @@ $$ C[k] = \sum_n p[n]\, r[n + k] $$
 
 With arrivals at 10 ns (direct) and 13 ns (reflection): a **500 MHz** receiver shows **two distinct peaks**; a **100 MHz** receiver shows **one merged peak** that hides the direct path.
 
+{% include fig.html src="l13-bandwidth.svg" caption="Same two arrivals seen by a 100 MHz and a 500 MHz receiver." %}
+
+
 | Channel | Nominal bandwidth | Ideal peak-to-first-zero |
 |:--|:--|:--|
 | Wi-Fi 20 MHz | 20 MHz | 50 ns |
@@ -109,12 +115,9 @@ UWB has about **25× the bandwidth** of 20 MHz Wi-Fi. IEEE 802.15.4 channel 5 is
 
 ### SP1 layout
 
-```
-| SYNC | SFD |  STS  | PHR | PSDU |
-|<-- SHR --->|
-|<--- timing fields -->|<- header & data ->|
-           ^ RMARKER (end of SFD / start of STS)
-```
+
+{% include fig.html src="l13-sp1-packet.svg" caption="SP1 packet layout. Transmit and receive timestamps refer to the RMARKER." %}
+
 
 | Field | Role |
 |:--|:--|
@@ -155,6 +158,16 @@ The exchange ID ties the reply to the poll; the anchor times the wait on **its o
 
 ### Why not one-way? Clock offset
 
+
+```mermaid
+sequenceDiagram
+  participant D as Device clock
+  participant A as Anchor clock (+500 ns)
+  D->>A: packet sent at 1000 ns, flight 10 ns
+  Note right of A: received at 1510 ns
+  Note over D,A: 1510 − 1000 = 510 ns = 10 ns flight + 500 ns offset
+```
+
 Each radio timestamps on its **own clock**. In the example the anchor's clock reads 500 ns ahead:
 
 - Device sends at 1000 ns (device clock). Anchor receives 10 ns later at **1510 ns** (anchor clock).
@@ -163,6 +176,20 @@ Each radio timestamps on its **own clock**. In the example the anchor's clock re
 ### Single-sided TWR (SS-TWR)
 
 The device measures the **round trip**; the anchor measures its **reply delay**. Each interval is the difference of two timestamps **on the same clock**, so the fixed offset **cancels**.
+
+
+```mermaid
+sequenceDiagram
+  participant D as Device
+  participant A as Anchor
+  D->>A: Poll (sent 1000 ns, device clock)
+  Note right of A: received 1510 ns
+  Note right of A: reply delay = 100 ns
+  A->>D: Reply (sent 1610 ns, anchor clock)
+  Note left of D: received 1120 ns
+  Note over D,A: ToF = (120 − 100) / 2 = 10 ns → 3 m
+```
+<p class="figcap">Single-sided TWR: each interval is measured on one clock, so the fixed offset cancels.</p>
 
 | Event | Device clock | Anchor clock |
 |:--|:--|:--|
@@ -192,6 +219,25 @@ Clock rate = ticks per second. If the anchor runs **faster**, it counts more tic
 ### Double-sided TWR (DS-TWR)
 
 Add a **final** packet: poll → reply → final, so **both** radios measure a round trip and a reply delay.
+
+```mermaid
+sequenceDiagram
+  participant D as Device (A)
+  participant N as Anchor (B), 5% fast
+  D->>N: Poll
+  Note left of D: R_A starts
+  Note right of N: D_B starts
+  N->>D: Reply
+  Note left of D: R_A = 115.24 ns, D_A starts
+  Note right of N: D_B = 100 ns, R_B starts
+  D->>N: Final
+  Note left of D: D_A = 60 ns
+  Note right of N: R_B = 84 ns
+  N->>D: Timing report (D_B = 100, R_B = 84)
+  Note over D,N: rate ratio 184 / 175.24 = 1.05 → ToF = 10 ns
+```
+<p class="figcap">Double-sided TWR: both radios measure a round trip and a reply delay.</p>
+
 
 | Interval | Timestamps (ns) | Measured | Actual |
 |:--|:--|:--|:--|

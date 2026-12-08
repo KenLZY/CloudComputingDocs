@@ -9,7 +9,7 @@ permalink: /homework
 {: .no_toc }
 
 What each homework question tests and where the matching notes are. The homework shows the lecturer's question style: timing diagrams, short step-by-step calculations, and "explain why" questions about Docker behaviour. Expect exam questions in the same shape.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
 {: .exam }
 > Redo each question **closed-book and timed** before checking your submitted answer.

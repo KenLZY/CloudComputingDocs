@@ -9,9 +9,9 @@ nav_order: 3
 {: .no_toc }
 
 Building images with `docker commit` and Dockerfiles, image caching, and operating containers with run, attach and exec.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -84,6 +84,18 @@ Docker **reuses existing layers by default**. If you build a second Dockerfile t
 - Disable with `docker build --no-cache`.
 - **Instruction order matters**: the cache is matched from the top. Once one instruction changes (or is reordered), **every instruction after it is rebuilt**.
 
+```mermaid
+flowchart TB
+  A["FROM ubuntu"] --> B["RUN apt-get update && install vim"]
+  B --> C["RUN install curl"]
+  C --> D["COPY app/ /app"]
+  A -.- A2["cached"]
+  B -.- B2["cached"]
+  C -.- C2["cached"]
+  D -.- D2["changed → rebuild this<br/>and every step after"]
+```
+
+
 {: .exam }
 > Put rarely-changing steps (installing packages) **before** often-changing ones (copying your source code), so edits to code don't invalidate the package layer.
 
@@ -118,6 +130,18 @@ Either can be used in commands like `docker stop <name|id>`.
 
 ### Entering a running container: attach vs exec
 
+
+```mermaid
+flowchart LR
+  subgraph CT["Container"]
+    PID1["PID 1: main process<br/>(echo loop)"]
+    SH["PID 7: bash<br/>(new process)"]
+  end
+  T1["Your terminal"] -- "docker attach<br/>stdin/stdout of PID 1" --> PID1
+  T2["Your terminal"] -- "docker exec -it bash<br/>starts a new process" --> SH
+```
+<p class="figcap">attach joins the main process's I/O; exec starts a new process next to it.</p>
+
 | | `docker attach <c>` | `docker exec -it <c> bash` |
 |:--|:--|:--|
 | What it does | Connects your terminal's stdin/stdout/stderr to the container's **main process** | Starts a **new process** (e.g. a shell) inside the container |
@@ -140,6 +164,23 @@ Either can be used in commands like `docker stop <name|id>`.
 `stop`, `start`, `restart`, `pause`, `unpause`, `rm` (delete).
 
 ### Container state machine
+
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> Created: docker create
+  [*] --> Running: docker run
+  Created --> Running: docker start
+  Running --> Paused: docker pause
+  Paused --> Running: docker unpause
+  Running --> Stopped: docker stop / kill / process exits
+  Stopped --> Running: docker start / restart
+  Created --> Deleted: docker rm
+  Stopped --> Deleted: docker rm
+  Deleted --> [*]
+```
+<p class="figcap">Docker container lifecycle.</p>
 
 | From | Command / event | To |
 |:--|:--|:--|

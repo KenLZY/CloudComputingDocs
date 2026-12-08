@@ -9,9 +9,9 @@ nav_order: 2
 {: .no_toc }
 
 Integrated sensing and communication: reusing networks for sensing, sharing radio resources, waveform design, and using sensing to help communication.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -45,6 +45,17 @@ Integrated sensing and communication: reusing networks for sensing, sharing radi
 - **Sensing information improves communication**: position and motion inform radio decisions.
 
 One transmission does two jobs: deliver data to a **connected device**, and use **reflections** to detect and measure an **unconnected target**.
+
+```mermaid
+flowchart LR
+  BS["Base station"] -- "user data" --> UE["Connected device"]
+  BS -. "same transmission<br/>illuminates" .-> T(("Unconnected<br/>target"))
+  T -. "echo" .-> BS
+  BS --> S["Sensing result:<br/>position, motion"]
+  S -- "helps choose beams,<br/>predict blockage" --> BS
+```
+<p class="figcap">ISAC: one transmission serves data delivery and sensing, and sensing feeds back into communication.</p>
+
 
 ITU's **IMT-2030** framework (6G) lists ISAC as one of **six usage scenarios**.
 
@@ -84,6 +95,9 @@ Two tasks share **limited radio resources**: user data deadlines and target sens
 
 ### Allocation schemes
 
+{% include fig.html src="l15-division.svg" caption="Time division and frequency division of the same radio resources." %}
+
+
 | Scheme | How | Cost |
 |:--|:--|:--|
 | **Time division** | Same band, different times for data and sensing | More sensing periods → less data time |
@@ -97,6 +111,9 @@ Two tasks share **limited radio resources**: user data deadlines and target sens
 - **Sensing**: detection probability, position error.
 
 **Trade-off:** both share a limited budget, so the achievable region has a frontier: more sensing ↔ more data. Choose an **operating point** that meets **both** service requirements.
+
+{% include fig.html src="l15-tradeoff.svg" caption="Any point on the frontier gives more of one function only by giving up some of the other." %}
+
 
 ## Transmissions and waveforms
 
@@ -142,6 +159,9 @@ $$ y = h\,x + n $$
 
 **Multipath**: reflections create extra paths; copies add at the receiver, each with its own amplitude and phase:
 
+{% include fig.html src="l15-multipath.svg" caption="The receiver sees the sum of all path copies, each with its own amplitude and phase." %}
+
+
 $$ h = h_{\text{direct}} + h_{\text{reflected}} + \cdots $$
 
 ### Using channel information
@@ -159,7 +179,19 @@ A **pilot** is a test signal **known** at the receiver:
 
 $$ \hat{h} = \frac{y_{\text{pilot}}}{x_{\text{pilot}}} $$
 
-**Channel acquisition:** BS sends pilot → device estimates channel → device **feeds back** channel info → BS sets transmission parameters → user data.
+
+```mermaid
+sequenceDiagram
+  participant BS as Base station
+  participant UE as Device
+  BS->>UE: Pilot (known signal)
+  Note right of UE: estimate h = y / x
+  UE->>BS: Feedback (channel info)
+  Note left of BS: set power, beam, rate
+  BS->>UE: User data with updated settings
+```
+<p class="figcap">Pilots and feedback cost airtime and processing time, so channel information is slightly stale when it is used.</p>
+
 
 **Overhead:** pilots and feedback use time or bandwidth that could carry data, and estimation takes processing time, so the information is somewhat stale when used.
 
@@ -174,6 +206,19 @@ $$ \hat{h} = \frac{y_{\text{pilot}}}{x_{\text{pilot}}} $$
 
 - **Beam**: radio energy concentrated in one direction, labelled by a **beam index**.
 - Exhaustive search: transmit the **same pilot at the same power** on beam 1, 2, 3, …; the device measures received strength for each, **reports the best index**, and the BS sends data on it. Repeat when reception or position changes.
+
+```mermaid
+sequenceDiagram
+  participant BS as Base station
+  participant UE as Device
+  BS->>UE: Pilot on beam 1
+  BS->>UE: Pilot on beam 2
+  BS->>UE: Pilot on beam 3
+  Note right of UE: beam 2 strongest
+  UE->>BS: Report index 2
+  BS->>UE: Data on beam 2
+```
+
 
 ### Sensing-guided beam selection
 

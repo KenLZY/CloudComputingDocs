@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="513.72pt" height="244.368pt" viewBox="0 0 513.72 244.368" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 244.368 
+L 513.72 244.368 
+L 513.72 0 
+L 0 0 
+L 0 244.368 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 15.804 233.064 
+L 497.916 233.064 
+Q 502.38 233.064 502.38 228.6288 
+L 502.38 15.7392 
+Q 502.38 11.304 497.916 11.304 
+L 15.804 11.304 
+Q 11.34 11.304 11.34 15.7392 
+L 11.34 228.6288 
+Q 11.34 233.064 15.804 233.064 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #f7f6fb; stroke: #5c5962; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 31.428 221.976 
+L 393.012 221.976 
+Q 396.36 221.976 396.36 218.6496 
+L 396.36 42.3504 
+Q 396.36 39.024 393.012 39.024 
+L 31.428 39.024 
+Q 28.08 39.024 28.08 42.3504 
+L 28.08 218.6496 
+Q 28.08 221.976 31.428 221.976 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #dbe7fb; stroke: #2869e6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 47.61 210.888 
+L 254.07 210.888 
+Q 256.86 210.888 256.86 208.116 
+L 256.86 69.516 
+Q 256.86 66.744 254.07 66.744 
+L 47.61 66.744 
+Q 44.82 66.744 44.82 69.516 
+L 44.82 208.116 
+Q 44.82 210.888 47.61 210.888 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #e6e1fb; stroke: #7253ed; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 57.096 136.044 
+L 144.144 136.044 
+Q 145.26 136.044 145.26 134.9352 
+L 145.26 95.5728 
+Q 145.26 94.464 144.144 94.464 
+L 57.096 94.464 
+Q 55.98 94.464 55.98 95.5728 
+L 55.98 134.9352 
+Q 55.98 136.044 57.096 136.044 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #7253ed; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 157.536 136.044 
+L 244.584 136.044 
+Q 245.7 136.044 245.7 134.9352 
+L 245.7 95.5728 
+Q 245.7 94.464 244.584 94.464 
+L 157.536 94.464 
+Q 156.42 94.464 156.42 95.5728 
+L 156.42 134.9352 
+Q 156.42 136.044 157.536 136.044 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #7253ed; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 57.096 199.8 
+L 144.144 199.8 
+Q 145.26 199.8 145.26 198.6912 
+L 145.26 148.2408 
+Q 145.26 147.132 144.144 147.132 
+L 57.096 147.132 
+Q 55.98 147.132 55.98 148.2408 
+L 55.98 198.6912 
+Q 55.98 199.8 57.096 199.8 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #7253ed; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 157.536 199.8 
+L 244.584 199.8 
+Q 245.7 199.8 245.7 198.6912 
+L 245.7 148.2408 
+Q 245.7 147.132 244.584 147.132 
+L 157.536 147.132 
+Q 156.42 147.132 156.42 148.2408 
+L 156.42 198.6912 
+Q 156.42 199.8 157.536 199.8 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #7253ed; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 274.716 116.64 
+L 384.084 116.64 
+Q 385.2 116.64 385.2 115.5312 
+L 385.2 84.4848 
+Q 385.2 83.376 384.084 83.376 
+L 274.716 83.376 
+Q 273.6 83.376 273.6 84.4848 
+L 273.6 115.5312 
+Q 273.6 116.64 274.716 116.64 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #2869e6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 274.716 158.22 
+L 384.084 158.22 
+Q 385.2 158.22 385.2 157.1112 
+L 385.2 126.0648 
+Q 385.2 124.956 384.084 124.956 
+L 274.716 124.956 
+Q 273.6 124.956 273.6 126.0648 
+L 273.6 157.1112 
+Q 273.6 158.22 274.716 158.22 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #2869e6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 274.716 199.8 
+L 384.084 199.8 
+Q 385.2 199.8 385.2 198.6912 
+L 385.2 167.6448 
+Q 385.2 166.536 384.084 166.536 
+L 274.716 166.536 
+Q 273.6 166.536 273.6 167.6448 
+L 273.6 198.6912 
+Q 273.6 199.8 274.716 199.8 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #2869e6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 411.426 105.552 
+L 490.104 105.552 
+Q 491.22 105.552 491.22 104.4432 
+L 491.22 62.3088 
+Q 491.22 61.2 490.104 61.2 
+L 411.426 61.2 
+Q 410.31 61.2 410.31 62.3088 
+L 410.31 104.4432 
+Q 410.31 105.552 411.426 105.552 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #5c5962; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 411.426 166.536 
+L 490.104 166.536 
+Q 491.22 166.536 491.22 165.4272 
+L 491.22 123.2928 
+Q 491.22 122.184 490.104 122.184 
+L 411.426 122.184 
+Q 410.31 122.184 410.31 123.2928 
+L 410.31 165.4272 
+Q 410.31 166.536 411.426 166.536 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #5c5962; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 411.426 221.976 
+L 490.104 221.976 
+Q 491.22 221.976 491.22 220.8672 
+L 491.22 178.7328 
+Q 491.22 177.624 490.104 177.624 
+L 411.426 177.624 
+Q 410.31 177.624 410.31 178.7328 
+L 410.31 220.8672 
+Q 410.31 221.976 411.426 221.976 
+z
+" clip-path="url(#pffe1df080b)" style="fill: #ffffff; stroke: #5c5962; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #27262b" x="22.5" y="25.164" transform="rotate(-0 22.5 25.164)">Level 3 · MakePython dev board (~US$15): OLED, USB, headers</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #27262b" x="39.24" y="52.884" transform="rotate(-0 39.24 52.884)">Level 2 · ESP32-WROVER-B module (~US$5)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #27262b" x="53.19" y="80.604" transform="rotate(-0 53.19 80.604)">Level 1 · ESP32-D0WD chip (SoC, ~US$1)</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(84.428438 112.962496)">Level 0</text>
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(67.701016 124.457125)">Xtensa LX6 ×2</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(172.033789 112.962496)">448 KB ROM</text>
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(169.634297 124.457125)">520 KB SRAM</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(78.361055 171.174496)">Wi-Fi / BT</text>
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(76.099609 182.669125)">RTC + ULP</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(164.347695 171.174496)">GPIO, ADC, DAC</text>
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(168.76668 182.669125)">UART, I²C, SPI</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="329.4" y="103.463811" transform="rotate(-0 329.4 103.463811)">4 MB SPI flash</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="329.4" y="145.043811" transform="rotate(-0 329.4 145.043811)">8 MB PSRAM</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(296.879063 180.997102)">40 MHz crystal</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #27262b" transform="translate(297.703828 191.88675)">+ PCB antenna</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="450.765" y="86.831811" transform="rotate(-0 450.765 86.831811)">1.3" OLED</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="450.765" y="147.815811" transform="rotate(-0 450.765 147.815811)">USB-UART</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="450.765" y="203.255811" transform="rotate(-0 450.765 203.255811)">32 pins</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pffe1df080b">
+   <rect x="5.76" y="5.76" width="502.2" height="232.848"/>
+  </clipPath>
+ </defs>
+</svg>

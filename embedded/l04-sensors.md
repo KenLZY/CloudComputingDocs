@@ -2,16 +2,16 @@
 layout: default
 title: "L4 · Sensors"
 parent: Embedded Systems
-nav_order: 4
+nav_order: 3
 ---
 
 # L4 · Sensors
 {: .no_toc }
 
 What a sensor is, how real sensors deviate from ideal ones, and how an IMU's accelerometer and gyroscope are fused.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -32,7 +32,14 @@ What a sensor is, how real sensors deviate from ideal ones, and how an IMU's acc
 
 A sensor turns a **physical parameter** into a **signal**:
 
-Physical world → (input) → **transducer** → interface electronics → (output) signal
+
+```mermaid
+flowchart LR
+  P["Physical world<br/>pressure, motion, light"] --> T["Transducer<br/>one domain → another"]
+  T --> E["Interface electronics<br/>amplify, filter, ADC"]
+  E --> O["Output signal<br/>to the MCU"]
+```
+
 
 A **transducer** is a device in which a change in one physical domain produces a corresponding change in another (e.g. pressure → voltage). Human skin is a natural example: it discriminates pressure and temperature.
 
@@ -52,6 +59,9 @@ A **transducer** is a device in which a change in one physical domain produces a
 | **Cross-sensitivity** | Output affected by other factors, e.g. a pressure sensor reading differently at 20 °C and 30 °C |
 | **Noise** | Unknown, unwanted deviation of the signal |
 
+{% include fig.html src="l04-nonideal.svg" caption="Three ways a real sensor departs from the ideal straight line." %}
+
+
 Types of noise:
 - **Additive**, e.g. **white noise** (equal intensity at all frequencies) and **AWGN** (additive white Gaussian noise).
 - **Multiplicative**, e.g. speckle noise in radar images.
@@ -66,6 +76,9 @@ Types of noise:
 
 {: .key }
 > Precise but inaccurate = tight cluster away from the bullseye (a bias). Accurate but imprecise = scattered around the bullseye (noise).
+
+{% include fig.html src="l04-precision-accuracy.svg" caption="Precision is the spread of the readings; accuracy is how close their average is to the bullseye." %}
+
 
 ### Calibration
 
@@ -121,6 +134,9 @@ $$ \theta(t) = \theta_0 + \int_0^t \omega(\tau)\, d\tau \approx \theta_{t-1} + \
 >
 > Measured rate = 46 °/s. After 5 s, true angle = 180°, integrated angle = 230° → **50° drift**. The angle-vs-time plot is a line of slope 46 °/s above the true line of slope 36 °/s; the gap grows by 10° every second. When the device stops (true rate 0), the estimate keeps rising at 10 °/s.
 
+{% include fig.html src="l04-gyro-drift.svg" caption="HW1 Q4 numbers: a constant +10 °/s bias integrates into a steadily growing angle error." %}
+
+
 ## Error mitigation
 
 1. **Average repeated measurements**: law of large numbers; works well for Gaussian noise. Technically a **low-pass filter** that smooths the signal. Does not remove bias.
@@ -147,6 +163,9 @@ $$ \theta_{\text{acc}} = \operatorname{atan2}(\tilde{a}_x, \tilde{a}_y) $$
 $$ \theta^{(t)} = \alpha\left(\theta^{(t-1)} + \tilde{\omega}\,\Delta t\right) + (1-\alpha)\,\theta_{\text{acc}}, \qquad 0 < \alpha < 1 $$
 
 With $$ \alpha $$ close to 1 (e.g. 0.98), the gyro dominates short-term changes and the accelerometer slowly pulls the estimate back, so the result has **no drift and little noise**.
+
+{% include fig.html src="l04-complementary.svg" caption="Gyro alone drifts, accelerometer alone is noisy; the complementary filter tracks the truth." %}
+
 
 ---
 

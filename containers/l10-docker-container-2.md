@@ -9,9 +9,9 @@ nav_order: 4
 {: .no_toc }
 
 Limiting a container's memory, CPU and block I/O, and the Linux cgroups and namespaces that make containers work.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -100,6 +100,23 @@ docker run --name container_B -c 512  ubuntu
 {: .key }
 > **cgroups implement resource limits. Namespaces implement resource isolation.**
 
+```mermaid
+flowchart TB
+  K["Host Linux kernel"]
+  K --> CG["cgroups: how much a process can use<br/>/sys/fs/cgroup"]
+  K --> NS["namespaces: what a process can see"]
+  CG --> M["memory: -m, --memory-swap"]
+  CG --> CPU["cpu: --cpu-shares"]
+  CG --> IO["blkio: --blkio-weight, bps, iops"]
+  NS --> N1["mnt"]
+  NS --> N2["pid"]
+  NS --> N3["net"]
+  NS --> N4["uts"]
+  NS --> N5["user"]
+  NS --> N6["ipc"]
+```
+
+
 ### cgroups (control groups)
 
 - Flags like `--cpu-shares` and `-m` are **configuring cgroups**.
@@ -131,6 +148,16 @@ A namespace gives a group of processes an **isolated, sliced view** of a global 
 ## Restart policies (HW3 Q2)
 
 `docker run --restart <policy>`: `no` (default), `on-failure[:N]`, `always`, `unless-stopped`.
+
+```mermaid
+flowchart TB
+  E{"Container's main<br/>process ends"} -->|"exit 0 or exit 1"| R1["always: restart"]
+  E -->|"docker stop"| R2["always: stays stopped<br/>until started again"]
+  D{"Docker daemon<br/>restarts"} --> R3["always: restarted,<br/>even if stopped before"]
+  D --> R4["unless-stopped: stays<br/>stopped if stopped manually"]
+```
+<p class="figcap">How the always policy reacts to each event in HW3 Q2.</p>
+
 
 With **`--restart always`**:
 

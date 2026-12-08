@@ -9,9 +9,9 @@ nav_order: 2
 {: .no_toc }
 
 Training across many devices without pooling raw data: federated learning, federated distillation, and split learning.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -47,6 +47,22 @@ Training across many devices without pooling raw data: federated learning, feder
 
 **Clients** = participating devices learning one shared model from local data.
 
+
+```mermaid
+sequenceDiagram
+  participant S as Server
+  participant A as Client A (20 windows)
+  participant B as Client B (80 windows)
+  S->>A: shared weights w
+  S->>B: shared weights w
+  Note over A: train locally
+  Note over B: train locally
+  A->>S: updated w_A
+  B->>S: updated w_B
+  Note over S: FedAvg: w = 0.2·w_A + 0.8·w_B
+```
+<p class="figcap">One federated learning round. Raw data never leaves the clients.</p>
+
 **One round:**
 1. Server sends the current shared weights.
 2. Each client **trains a local copy** on its own data.
@@ -73,6 +89,9 @@ Average corresponding weights, **weighted by sample count**:
 |:--|:--|:--|:--|
 | Client A | 10% | 80% | 10% |
 | Client B | 10% | 20% | 70% |
+
+{% include fig.html src="l20-noniid.svg" caption="Non-IID clients pull the shared model in different directions." %}
+
 
 Different mixes pull local updates in **different directions**. On MNIST and CIFAR-10, a **one-class-per-client** split reaches **lower test accuracy** than an IID split over the same communication rounds.
 
@@ -105,6 +124,14 @@ Group each device's labelled examples by **true activity** and average the outpu
 
 The server averages peers' summaries **per label**. A device uses the summary for its example's **true label** as the teacher target.
 
+```mermaid
+flowchart LR
+  A["Watch A<br/>Walking summary<br/>10 / 80 / 10 %"] --> S["Server:<br/>average per label"]
+  B["Watch B<br/>Walking summary<br/>20 / 70 / 10 %"] --> S
+  S -- "teacher for Walking<br/>15 / 75 / 10 %" --> C["Watch C<br/>trains its Walking examples"]
+```
+
+
 {: .example }
 > Walking summaries: A = (10, 80, 10)%, B = (20, 70, 10)% → teacher for C = **(15, 75, 10)%**. Watch C trains its Walking examples toward this target (plus its own labels).
 
@@ -126,6 +153,18 @@ A device may be unable to train the full model. **Split** it at a **cut layer**:
 - Messages move **at every training step**.
 
 ### Training across the cut
+
+```mermaid
+sequenceDiagram
+  participant D as Device (early layers)
+  participant S as Server (later layers + labels)
+  D->>S: cut activations for a minibatch
+  Note over S: forward pass, loss with labels,<br/>update later layers
+  S-->>D: gradient at the cut
+  Note over D: backpropagate, update early layers
+```
+<p class="figcap">Split learning exchanges activations forward and gradients back at every training step.</p>
+
 
 1. Device runs early layers on motion data → sends **cut activations**.
 2. Server runs later layers, computes the **loss** (so the server **needs the labels**) and updates later layers.

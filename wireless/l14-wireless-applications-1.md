@@ -9,9 +9,9 @@ nav_order: 1
 {: .no_toc }
 
 Sensing targets that carry no radio: radar configurations, range from time of flight, Doppler from phase slope, FMCW, range–velocity maps and resolution.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -47,9 +47,23 @@ Wireless sensing works through **radio reflections**: an anchor transmits, the t
 
 ### Radar system
 
-A **shared radio source** feeds the transmit chain (form waveform → amplify → Tx antenna) and also serves as the **reference** for comparing the echo in the receive chain (Rx antenna → amplify → compare → sample and estimate). Outputs: **distance, motion, direction**.
+A **shared radio source** feeds the transmit chain and is also the reference the receiver compares the echo against.
+
+```mermaid
+flowchart LR
+  SRC["Radio source"] --> TXC["Form waveform<br/>+ amplify"] --> TXA["Tx antenna"]
+  TXA -. "radio wave" .-> TGT(("Target"))
+  TGT -. "echo" .-> RXA["Rx antenna"]
+  RXA --> RXC["Amplify +<br/>compare with source"]
+  SRC -- "reference" --> RXC
+  RXC --> DSP["Sample + estimate:<br/>range, velocity, angle"]
+```
+
 
 ### Configurations
+
+{% include fig.html src="l14-mono-bistatic.svg" caption="Monostatic shares one site; bistatic separates transmitter and receiver." %}
+
 
 | | Monostatic | Bistatic |
 |:--|:--|:--|
@@ -109,6 +123,9 @@ so **the slope of relative phase vs time is $$ 2\pi f_D $$** (rad/s).
 
 Transmit pulses → find each echo by **cross-correlation** → measure **relative phase** of each echo → **fit the phase slope** → Doppler shift → relative velocity.
 
+
+{% include fig.html src="l14-doppler-phase.svg" caption="Doppler is the slope of the unwrapped relative phase: 1.57 rad/ms ≈ 250 Hz." %}
+
 ### Phase unwrapping
 
 Phase is only measured **within one cycle** (0 to 2π), so the readings wrap around. **Count the completed turns** across successive observations before fitting; successive observations reveal the progression.
@@ -154,6 +171,9 @@ $$ f_b = S\,\tau = S\cdot\frac{2R}{c} \quad\Rightarrow\quad R = \frac{c\, f_b}{2
 
 A **moving** target also adds Doppler, so the measured beat contains **both** delay and Doppler. For an upward sweep and an approaching target (positive Doppler), the echo is raised and the gap shrinks:
 
+{% include fig.html src="l14-fmcw.svg" caption="Left: echo delay shows up as a beat frequency. Right: Doppler shifts the echo too." %}
+
+
 $$ f_b = S\tau - f_D $$
 
 **Separate them with repeated chirps**: estimate Doppler from the **phase change across chirps**, then correct the beat frequency to get the delay and range.
@@ -165,6 +185,9 @@ Process many chirps into a 2-D map with **range** on one axis and **relative vel
 - Non-zero: **moving** targets.
 - Targets at the **same range** but **different velocities** are separated (B and C in the slide example).
 
+{% include fig.html src="l14-range-velocity.svg" caption="Illustrative range–velocity map with one stationary and two moving targets." %}
+
+
 Example map: A at ~2 m, ~0 m/s (stationary); B at ~4.2 m, +0.6 m/s (moving). Position also needs the **angle**.
 
 ### Angle of arrival
@@ -174,7 +197,15 @@ Example map: A at ~2 m, ~0 m/s (stationary); B at ~4.2 m, +0.6 m/s (moving). Pos
 
 ### Target detection pipeline
 
-Repeated echo samples → range–velocity map → **local peaks above threshold** → AoA for each candidate → **position** from range + angle.
+
+```mermaid
+flowchart LR
+  E["Repeated echo<br/>samples"] --> RV["Range–velocity<br/>map"]
+  RV --> PK["Local peaks<br/>above threshold"]
+  PK --> AOA["AoA for each<br/>candidate"]
+  AOA --> POS["Position from<br/>range + angle"]
+```
+
 
 - **Local maximum**: stronger than neighbouring cells. **Threshold**: minimum accepted power.
 - **False detection**: accepted noise or clutter. **Missed detection**: rejected target echo.

@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="483.825938pt" height="176.675391pt" viewBox="0 0 483.825938 176.675391" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 176.675391 
+L 483.825938 176.675391 
+L 483.825938 0 
+L 0 0 
+L 0 176.675391 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 115.365938 133.29625 
+L 478.065937 133.29625 
+L 478.065937 22.41625 
+L 115.365938 22.41625 
+L 115.365938 133.29625 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 115.365938 128.25625 
+L 127.98159 128.25625 
+L 127.98159 92.488508 
+L 115.365938 92.488508 
+z
+" clip-path="url(#pafd401e917)" style="fill: #e07b00"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 115.365938 63.223992 
+L 418.14159 63.223992 
+L 418.14159 27.45625 
+L 115.365938 27.45625 
+z
+" clip-path="url(#pafd401e917)" style="fill: #7253ed"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mb73b593c56" d="M 0 0 
+L 0 3.5 
+" style="stroke: #5c5962; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mb73b593c56" x="115.365938" y="133.29625" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #5c5962" x="115.365938" y="150.9525" transform="rotate(-0 115.365938 150.9525)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mb73b593c56" x="178.444198" y="133.29625" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #5c5962" x="178.444198" y="150.9525" transform="rotate(-0 178.444198 150.9525)">200</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mb73b593c56" x="241.522459" y="133.29625" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #5c5962" x="241.522459" y="150.9525" transform="rotate(-0 241.522459 150.9525)">400</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mb73b593c56" x="304.60072" y="133.29625" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #5c5962" x="304.60072" y="150.9525" transform="rotate(-0 304.60072 150.9525)">600</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mb73b593c56" x="367.678981" y="133.29625" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #5c5962" x="367.678981" y="150.9525" transform="rotate(-0 367.678981 150.9525)">800</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mb73b593c56" x="430.757242" y="133.29625" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #5c5962" x="430.757242" y="150.9525" transform="rotate(-0 430.757242 150.9525)">1000</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="296.715937" y="168.26207" transform="rotate(-0 296.715937 168.26207)">Bandwidth (MB/s)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_7">
+      <defs>
+       <path id="meefa342ec0" d="M 0 0 
+L -3.5 0 
+" style="stroke: #5c5962; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#meefa342ec0" x="115.365938" y="110.372379" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #5c5962" transform="translate(5.76 109.045719)">QSPI flash / PSRAM</text>
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #5c5962" transform="translate(30.680156 122.355289)">4 bit × 80 MHz</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#meefa342ec0" x="115.365938" y="45.340121" style="fill: #5c5962; stroke: #5c5962; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #5c5962" transform="translate(34.598906 44.013461)">Internal SRAM</text>
+      <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #5c5962" transform="translate(17.445781 57.323031)">32 bit × 240 MHz</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_5">
+    <path d="M 115.365938 133.29625 
+L 115.365938 22.41625 
+" style="fill: none; stroke: #5c5962; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 115.365938 133.29625 
+L 478.065937 133.29625 
+" style="fill: none; stroke: #5c5962; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #27262b" x="132.712459" y="114.191959" transform="rotate(-0 132.712459 114.191959)">40 MB/s</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #27262b" x="422.872459" y="49.159701" transform="rotate(-0 422.872459 49.159701)">960 MB/s</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #27262b" x="115.365938" y="16.41625" transform="rotate(-0 115.365938 16.41625)">On-chip memory is 24× faster → cache code from flash</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pafd401e917">
+   <rect x="115.365938" y="22.41625" width="362.7" height="110.88"/>
+  </clipPath>
+ </defs>
+</svg>

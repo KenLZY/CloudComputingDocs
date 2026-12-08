@@ -9,9 +9,9 @@ nav_order: 1
 {: .no_toc }
 
 Choosing a network for an IoT device (spectrum, modulation, range, antennas), then Bluetooth Low Energy: PHY, advertising, frequency hopping, GAP/GATT and energy.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -70,6 +70,9 @@ Band choice affects **range, bandwidth and antenna size**. Separate bands make f
 - **PSK** (phase-shift keying): shift the carrier's phase; same frequency and amplitude.
   - **BPSK**: 2 phases (0°, 180°) → 1 bit/symbol.
   - **QPSK**: 4 phases → **2 bits/symbol** (00, 01, 10, 11).
+
+{% include fig.html src="l16-modulation.svg" caption="BPSK carries bits in the phase; FSK carries them in the frequency." %}
+
 - **FSK** (frequency-shift keying): two frequencies represent 0 and 1; same amplitude. **BLE uses GFSK** (Gaussian FSK), which smooths frequency transitions to keep the spectrum narrow.
 - **OFDM** (orthogonal frequency-division multiplexing): split one channel into many **subcarriers**, each carrying its own bit group simultaneously (e.g. each subcarrier QPSK). Wider bandwidth → more subcarriers → higher data rate.
 
@@ -116,6 +119,31 @@ Named after King Harald "Bluetooth" Gormsson, who united Danish tribes; the logo
 
 ### BLE stack
 
+```mermaid
+flowchart TB
+  APP["Application<br/>e.g. heart-rate app"]
+  subgraph HOST["Host"]
+    GAP["GAP<br/>discover, connect"]
+    GATT["GATT<br/>services, characteristics"]
+    ATT["ATT"]
+    SMP["SMP<br/>pairing, keys"]
+    L2["L2CAP<br/>channels"]
+  end
+  HCI["HCI: host ↔ controller boundary"]
+  subgraph CTRL["Controller"]
+    LL["Link Layer<br/>advertising, connections"]
+    PHY["PHY<br/>2.4 GHz GFSK"]
+  end
+  APP --> GAP
+  APP --> GATT
+  GATT --> ATT
+  ATT --> L2
+  SMP --> L2
+  GAP --> L2
+  L2 --> HCI --> LL --> PHY
+```
+
+
 | Part | Layers | Role |
 |:--|:--|:--|
 | **Application** | Heart-rate app, etc. | Features |
@@ -129,6 +157,9 @@ Named after King Harald "Bluetooth" Gormsson, who united Danish tribes; the logo
 - **3 primary advertising channels: 37 (2402 MHz), 38 (2426 MHz), 39 (2480 MHz)**, placed to avoid the busiest Wi-Fi channels.
 - **37 data channels** with **adaptive frequency hopping**.
 - Classic does everything on hopping data channels; BLE uses **advertising (broadcast) + data (hopping)**.
+
+{% include fig.html src="l16-ble-channels.svg" caption="BLE's 40 channels against Wi-Fi channels 1, 6 and 11." %}
+
 
 ### Advertising
 
@@ -155,6 +186,21 @@ Responsibilities: advertising and scanning; creating and maintaining connections
 - **Broadcast only**: **broadcaster** advertises; **observers** listen without connecting; many observers can receive the same advert.
 
 **Connection setup:** scanner listens → advertiser sends **ADV_IND** (connectable) → initiator sends **CONNECT_REQ** **on the same channel**. Discovery succeeds only when the scanner's **time and channel** both match the advertiser's.
+
+```mermaid
+sequenceDiagram
+  participant S as Sensor (advertiser → peripheral)
+  participant P as Phone (scanner → central)
+  loop every advertising interval, on ch 37, 38, 39
+    S->>P: ADV_IND (connectable)
+  end
+  Note right of P: phone scanning on the same channel
+  P->>S: CONNECT_REQ (same channel)
+  Note over S,P: connected: hop data channels each connection event
+  P->>S: ATT read / write (GATT client)
+  S-->>P: notifications (GATT server)
+```
+
 
 ### Roles by stage
 
@@ -183,6 +229,9 @@ An advertising packet capture shows: type **ADV_IND**, advertiser address, and a
 Strategies: **low peak current**; **low energy** via small packets and **minimising duty cycle** while meeting latency needs.
 
 The current profile is short active spikes (radio TX/RX) separated by long sleeps, repeating every **connection interval**.
+
+{% include fig.html src="l16-ble-current.svg" caption="BLE energy comes from brief RX/TX bursts once per connection interval." %}
+
 
 {: .formula }
 > $$ I_{\text{avg}} = \frac{I_{\text{active}}\, t_{\text{active}} + I_{\text{sleep}}\,(T_{\text{CI}} - t_{\text{active}})}{T_{\text{CI}}} $$

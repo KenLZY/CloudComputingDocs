@@ -9,9 +9,9 @@ nav_order: 1
 {: .no_toc }
 
 Identity and fingerprinting, entropy as a measure of location uncertainty, and lateration from RSSI, time of flight and TDoA.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -62,6 +62,20 @@ Examples: **wardriving** (driving around logging public Wi-Fi networks and their
 2. **Database**: store them as fingerprints.
 3. **Matching** (online): compare the current reading with the database to determine location.
 
+```mermaid
+flowchart LR
+  subgraph OFF["Offline: calibration"]
+    direction TB
+    W["Walk to known spots"] --> M["Record RSSI from each AP"] --> DB[("Fingerprint<br/>database")]
+  end
+  subgraph ON["Online: localisation"]
+    direction TB
+    L["Live RSSI reading"] --> X["Match against database"] --> P["Best-matching location"]
+  end
+  DB --> X
+```
+
+
 | Pros | Cons |
 |:--|:--|
 | High accuracy **indoors** | Performance depends on the pattern chosen: is it distinctive, stable, enduring? |
@@ -90,6 +104,9 @@ Before measuring, all rooms are equally likely: $$ P = 0.25 $$ each.
 > - **Measure AP1 = −45 dBm**: matches A and B (0.5 each) → $$ H = \log_2 2 = 1 $$ bit. **Gain = 2 − 1 = 1 bit.**
 > - **Add AP2 = −50 dBm**: fingerprint (−45, −50) matches only A → $$ H = \log_2 1 = 0 $$ bits. Total gain 2 bits.
 
+{% include fig.html src="l11-entropy.svg" caption="Each measurement narrows the candidates: 2 bits → 1 bit → 0 bits of uncertainty." %}
+
+
 ## Lateration-based approaches
 
 **Idea:** use the **distances** to anchors to compute position (in 2-D: 3 circles).
@@ -115,6 +132,9 @@ With noise, the circles **don't meet at one point**. Define the residual $$ e_i 
 $$ \text{Score} = e_1^2 + e_2^2 + e_3^2 $$
 
 (More in [L12](l12-localisation-2#least-squares-fitting).)
+
+{% include fig.html src="l11-trilateration.svg" caption="With noisy ranges, least squares picks the point that disagrees least with all three circles." %}
+
 
 How do we get distances? From **signal strength**, **signal travel time**, or **relative distance** to two anchors.
 
@@ -177,6 +197,9 @@ $$ d_1 = \sqrt{(x+L)^2 + y^2}, \qquad d_2 = \sqrt{(x-L)^2 + y^2}, \qquad d_1 - d
 $$ \boxed{\ \frac{x^2}{a^2/4} - \frac{y^2}{L^2 - a^2/4} = 1\ } $$
 
 This is the standard form $$ x^2/\alpha^2 - y^2/\beta^2 = 1 $$ with $$ \alpha = a/2 $$, focal distance $$ c = L $$, and $$ \beta^2 = c^2 - \alpha^2 $$.
+
+{% include fig.html src="l11-tdoa-hyperbola.svg" caption="HW3 Q3 numbers: beacons 26 apart, distance difference 10, hyperbola x²/25 − y²/144 = 1." %}
+
 
 **Branch:** $$ \Delta d = d_1 - d_2 > 0 $$ means the target is **farther from A**, i.e. **closer to B**, so keep the branch $$ x \ge a/2 $$.
 

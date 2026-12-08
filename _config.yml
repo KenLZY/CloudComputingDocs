@@ -58,3 +58,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - .github
+
+# Mermaid diagrams in ```mermaid code blocks
+mermaid:
+  version: "10.9.1"

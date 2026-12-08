@@ -1,0 +1,48 @@
+// Sidebar title: keep it small enough to fit the header
+.site-title {
+  font-size: 1.05rem !important;
+  font-weight: 600;
+  line-height: 1.3;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+// Page subtitles a little smaller
+.main-content .fs-5.fw-300 { color: $grey-dk-100; }
+
+// Body text and tables
+.main-content { line-height: 1.65; }
+.main-content table { font-size: 0.9rem !important; }
+.main-content td, .main-content th { vertical-align: top; }
+
+// Wide display formulas scroll instead of overflowing the page
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.25rem 0;
+}
+
+// Figures
+.main-content img {
+  display: block;
+  margin: 1.25rem auto 0.25rem;
+  max-width: 100%;
+  height: auto;
+}
+.main-content .figcap {
+  text-align: center;
+  font-size: 0.85rem;
+  color: $grey-dk-000;
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+}
+
+// Mermaid diagrams: centred, no code-block background, scroll if wide
+.main-content pre.mermaid, .main-content .language-mermaid {
+  background: none !important;
+  border: none !important;
+  text-align: center;
+  overflow-x: auto;
+}
+.main-content pre.mermaid svg { max-width: 100%; height: auto; }

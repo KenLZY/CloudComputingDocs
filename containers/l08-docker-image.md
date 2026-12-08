@@ -9,9 +9,9 @@ nav_order: 2
 {: .no_toc }
 
 What is inside an image: base images, kernel vs user space, layers and copy-on-write.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -99,6 +99,9 @@ Each instruction that changes the filesystem adds a **layer** on top of the prev
 - Starting a container adds a thin **writable container layer** on top.
 - A file is **copied up** into the container layer **only when it is modified** → **copy-on-write**.
 - So the container layer stores **only the changes**; the image underneath is untouched and still shared.
+
+
+{% include fig.html src="l08-image-layers.svg" caption="Read-only image layers shared by all containers, with a thin writable layer per container." %}
 
 ### Layer conflicts
 

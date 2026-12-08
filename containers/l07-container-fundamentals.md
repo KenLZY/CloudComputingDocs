@@ -9,9 +9,9 @@ nav_order: 1
 {: .no_toc }
 
 Why containers exist, how they differ from virtual machines, and the ecosystem of tools around them.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -54,6 +54,9 @@ A **lightweight, portable, self-contained** packaging technology:
 | Density per host | High | Low |
 | Isolation | Lower, but sufficient | High |
 
+{% include fig.html src="l07-container-vs-vm.svg" caption="Containers share the host kernel; each VM runs its own guest OS and kernel on a hypervisor." %}
+
+
 {: .key }
 > A container may include the OS **user space** (e.g. Ubuntu's libraries and package manager) but never its own **kernel**. A VM virtualises hardware and runs a full guest OS on a hypervisor.
 
@@ -87,6 +90,17 @@ Popularised by Docker, containers now have a large ecosystem in three groups:
 3. build a new image on top of an existing one.
 
 Command: `docker build` with a Dockerfile.
+
+```mermaid
+flowchart LR
+  DF["Dockerfile"] -- "docker build" --> IMG["Image<br/>read-only template"]
+  IMG -- "docker push" --> REG[("Registry<br/>Docker Hub")]
+  REG -- "docker pull" --> IMG2["Image on<br/>another host"]
+  IMG2 -- "docker run" --> CT["Container<br/>running instance"]
+  IMG -- "docker run" --> CT2["Container"]
+```
+<p class="figcap">Build once, share through a registry, run anywhere.</p>
+
 
 ### Platform technologies (run containers as clusters)
 

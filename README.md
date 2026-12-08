@@ -1,6 +1,6 @@
 # 50.046 Cloud Computing & IoT — Lecture Notes
 
-A Jekyll site (Just the Docs theme) with revision notes for all 20 lectures, a formula sheet and a homework guide.
+A Jekyll site (Just the Docs theme) with revision notes for lectures 2–20, a formula sheet and a homework guide.
 
 ## Publish on GitHub Pages
 
@@ -30,7 +30,7 @@ Then open http://localhost:4000.
 index.md                 Home page and lecture map
 formula-sheet.md         Every formula on one page
 homework.md              HW1–HW3 question-to-notes guide
-embedded/                L1–L4
+embedded/                L2–L4
 iot-arch/                L5–L6
 containers/              L7–L10
 localisation/            L11–L13

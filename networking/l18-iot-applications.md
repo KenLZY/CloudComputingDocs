@@ -9,9 +9,9 @@ nav_order: 3
 {: .no_toc }
 
 How RFID tags are powered and reply, how a reader inventories many tags, the 1/e slot-efficiency result, and two RFID sensing applications.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -33,6 +33,14 @@ How RFID tags are powered and reply, how a reader inventories many tags, the 1/e
 A **reader** uses radio to read a **tag's identifier**; the system looks up the item or checks access.
 
 **How a passive tag works:** the reader's signal **powers** the tag → the tag **harvests** energy for its chip → the chip sends its ID by **changing the returned signal**. Passive tags can be cheap adhesive labels.
+
+```mermaid
+flowchart LR
+  R["Reader"] -- "RF signal:<br/>power + query" --> T["Passive tag<br/>harvest energy"]
+  T -- "changes the returned signal<br/>to send its ID" --> R
+  R --> DB[("Look up item /<br/>check access")]
+```
+
 
 ### History
 
@@ -74,6 +82,9 @@ Analogy: a flashlight (reader) shines on a mirror (tag); tilting the mirror chan
 - One tag antenna does both **energy harvesting** and **backscatter**: a **power harvester** converts RF to DC, and a **switch controller** changes the antenna load.
 - Two switch states → two **reflection strengths** → the reader distinguishes them to recover bits.
 
+{% include fig.html src="l18-backscatter.svg" caption="The reader keeps transmitting; the tag's load switching shows up as two reflection levels." %}
+
+
 ## Reading multiple tags
 
 All tags in range reply to the same query, so **replies collide**. Two approaches:
@@ -85,6 +96,15 @@ The reader queries an **ID prefix**; only tags whose IDs start with it reply. On
 {: .example }
 > Tags 0100 and 0111. Query `01` → both reply → collision. Query `010` → only 0100 replies ✓. Query `011` → only 0111 replies ✓.
 
+```mermaid
+flowchart TB
+  Q["Query 01"] -->|"0100 + 0111 reply<br/>collision"| Q0["Query 010"]
+  Q -->|"collision"| Q1["Query 011"]
+  Q0 --> T0["0100 replies ✓"]
+  Q1 --> T1["0111 replies ✓"]
+```
+
+
 Tags sharing long prefixes need many extra queries. A variant is **random binary splitting**, where tags pick a random bit to split.
 
 ### EPC Gen2 random access (framed slotted ALOHA)
@@ -94,6 +114,20 @@ Tags sharing long prefixes need many extra queries. A variant is **random binary
 3. The reader **echoes the RN16 in an ACK**, selecting that tag.
 4. Only the tag whose RN16 matches sends its **EPC** (Electronic Product Code) + PC/XPC + CRC.
 5. Valid EPC → **QueryRep** to move to the next slot. Invalid → **NAK**.
+
+
+```mermaid
+sequenceDiagram
+  participant R as Reader
+  participant T as Tag (picked slot 1)
+  R->>T: Query (Q = 2 → 4 slots)
+  T-->>R: RN16 = 0x3A7F
+  R->>T: ACK(0x3A7F)
+  T-->>R: PC/XPC + EPC + CRC
+  Note over R: EPC valid
+  R->>T: QueryRep (next slot)
+```
+<p class="figcap">One successful EPC Gen2 slot.</p>
 
 Slots with no valid reply:
 - **Collision**: overlapping RN16s can't be decoded.
@@ -130,6 +164,9 @@ $$ N $$ tags, $$ K $$ slots; each tag picks a slot independently and uniformly. 
 >
 > E decreases toward 1/e from above: once one tag picks a slot, **all** other tags must avoid it.
 
+
+{% include fig.html src="l18-slot-efficiency.svg" caption="Left: the best efficiency falls toward 1/e as N grows. Right: for 16 tags, efficiency peaks at 16 slots." %}
+
 **Too many slots → more empty slots; too few → more collisions.** Gen2 only allows powers of two, so the reader picks $$ 2^Q $$ near the estimated tag count.
 
 ## RFID sensing applications
@@ -148,6 +185,9 @@ Smart-city services usually need separate sensors: **traffic counts**, **red-lig
 - Tags send bits by **on-off keying** (carrier on = 1, off = 0); overlapping replies add and hide each bit pattern.
 
 **Counting without decoding IDs:** small oscillator differences shift each tag's carrier. **Carrier frequency offset (CFO)** = tag frequency − reader reference frequency. Take an **FFT** of the combined reply: **each tag gives one peak**, so **count distinct peaks** to estimate the number of tags. (Five tags → five peaks; tags with nearly equal CFO may merge.)
+
+{% include fig.html src="l18-cfo-peaks.svg" caption="Each toll tag's oscillator sits at a slightly different frequency, so the FFT shows one peak per tag." %}
+
 
 **Field evaluation:** four streets at MIT; readers on 12.5-ft (~3.8 m) poles; standard E-ZPass tags; vehicles counted queuing on red and clearing on green (only cars with compatible tags).
 

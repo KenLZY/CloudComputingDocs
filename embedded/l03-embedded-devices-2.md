@@ -2,16 +2,16 @@
 layout: default
 title: "L3 · Embedded Devices II"
 parent: Embedded Systems
-nav_order: 3
+nav_order: 2
 ---
 
 # L3 · Embedded Devices II
 {: .no_toc }
 
 Serial I/O peripherals (UART, I²C, SPI), the CAN bus, and PWM.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -38,6 +38,23 @@ Serial I/O peripherals (UART, I²C, SPI), the CAN bus, and PWM.
 | **Half-duplex** | Both ways, **not at the same time** | Walkie-talkies |
 | **Full-duplex** | Both ways **simultaneously** | Telephone call |
 
+```mermaid
+flowchart LR
+  subgraph S["Simplex"]
+    direction LR
+    A1["Tx"] --> B1["Rx"]
+  end
+  subgraph H["Half-duplex"]
+    direction LR
+    A2["Tx/Rx"] <-. "one way at a time" .-> B2["Tx/Rx"]
+  end
+  subgraph F["Full-duplex"]
+    direction LR
+    A3["Tx/Rx"] <== "both at once" ==> B3["Tx/Rx"]
+  end
+```
+
+
 ### Parallel vs serial
 
 A **parallel** interface sends many bits at once over many wires; a **serial** interface sends one bit at a time over one data line. Serial is far more common today: fewer pins, no skew between wires, and it can be clocked much faster.
@@ -62,6 +79,9 @@ The idle line is **high**. Each frame is:
 | Stop bit(s) | 1 (or 2) | **1** |
 
 High voltage = 1, low voltage = 0.
+
+{% include fig.html src="l03-uart-frame.svg" caption="UART frame for 'a': idle high, start bit 0, data LSB first, even parity, stop bit 1." %}
+
 
 {: .example }
 > **HW1 Q1 style — send `'a'` with 7 data bits, even parity, 1 stop bit.**
@@ -96,6 +116,9 @@ High voltage = 1, low voltage = 0.
 - Each data byte (8 bits) is followed by an ACK (or NACK) bit: **9 clock cycles per byte**.
 - 10-bit addressing also exists (sent across two address bytes).
 
+{% include fig.html src="l03-i2c-timing.svg" caption="I²C: SDA may only change while SCL is low; START and STOP are the exceptions." %}
+
+
 {: .example }
 > **HW1 Q2 style — time to send 10 data bytes at 100 kHz.**
 >
@@ -125,6 +148,9 @@ High voltage = 1, low voltage = 0.
 
 Transmission starts when **CS goes low**. Master and slave each shift out one bit per clock (MSB first in the slide example), so they **exchange** a byte: in the example the master sends `0xA5` on MOSI while the slave returns `0xBA` on MISO. When CS is high, MISO is high-impedance (Hi-Z).
 
+{% include fig.html src="l03-spi-mode0.svg" caption="SPI Mode 0 exchange: master sends 0xA5 on MOSI while the slave returns 0xBA on MISO." %}
+
+
 | Mode | CPOL | CPHA | Clock idle | Sample on | Shift on |
 |:--|:--|:--|:--|:--|:--|
 | 0 | 0 | 0 | Low | Rising edge | Falling edge |
@@ -139,6 +165,17 @@ Transmission starts when **CS goes low**. Master and slave each shift out one bi
 
 - **Regular (independent) mode**: one CS line per slave; SCLK, MOSI and MISO shared.
 - **Daisy chain**: one shared CS. Master MOSI → SDI of slave 1; SDO of slave 1 → SDI of slave 2; …; SDO of the last slave → master MISO. Data shifts through every slave like a long shift register (e.g. LED drivers, or monitors chained by one cable).
+
+```mermaid
+flowchart LR
+  M["Master"] -- "MOSI" --> S1["Slave 1<br/>SDI → SDO"]
+  S1 -- "SDO1 → SDI2" --> S2["Slave 2<br/>SDI → SDO"]
+  S2 -- "SDO2 → SDI3" --> S3["Slave 3<br/>SDI → SDO"]
+  S3 -- "SDO3 → MISO" --> M
+  M -. "SCLK + one shared CS to all" .-> S2
+```
+<p class="figcap">SPI daisy chain: data shifts through every slave like one long shift register.</p>
+
 
 {: .example }
 > **HW1 Q3 idea — daisy chain timing.** Slaves can be:
@@ -174,6 +211,9 @@ Transmission starts when **CS goes low**. Master and slave each shift out one bi
   - Thresholds: > 0.9 V read as dominant, < 0.5 V as recessive.
 - **Noise immunity**: a ground shift or an electrical spike hits both wires equally, so the **difference is unchanged**.
 
+{% include fig.html src="l03-can-differential.svg" caption="CAN dominant vs recessive bits on CAN High and CAN Low." %}
+
+
 ### Bit timing
 
 No clock line. Receivers synchronise using edges in the data:
@@ -198,6 +238,9 @@ Each node sends its ID bit by bit while listening. If a node sends 1 but reads 0
 >
 > ID1 drops out at bit 3, ID3 at bit 5. **ID2 wins** (it is the smallest number). Note: priority belongs to the **message**, not the device.
 
+{% include fig.html src="l03-can-arbitration.svg" caption="Each node listens while sending; a node that sends 1 but reads 0 stops and retries later." %}
+
+
 ### Higher layers
 
 Application protocols such as **OBD2** read diagnostic trouble codes (DTCs, which explain the check-engine light) and real-time data (RPM, fuel level).
@@ -212,6 +255,9 @@ $$ \text{duty cycle} = \frac{t_{\text{on}}}{T},\qquad V_{\text{out}} = V_{\text{
 
 {: .example }
 > 3.3 V supply, 25% duty cycle → average 0.825 V.
+
+{% include fig.html src="l03-pwm.svg" caption="The same 3.3 V supply at 25%, 50% and 75% duty cycle." %}
+
 
 **PWM vs an analog voltage controller:** higher power efficiency (the switch is either fully on or fully off, so little is lost as heat), faster response, simpler circuits.
 

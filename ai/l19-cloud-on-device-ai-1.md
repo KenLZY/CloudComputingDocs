@@ -9,9 +9,9 @@ nav_order: 1
 {: .no_toc }
 
 Where inference should run, TinyML constraints, model compression (quantisation, pruning, distillation), and deploying a double-tap detector on a wearable.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -33,7 +33,14 @@ Where inference should run, TinyML constraints, model compression (quantisation,
 
 ## Running example: double-tap detection on a wearable
 
-Pipeline: **Measure** 3-D acceleration (x, y, z) → **prepare input** (window of samples) → **run inference** (double tap / single tap / other) → **act** (vibrate on double tap).
+
+```mermaid
+flowchart LR
+  M["Measure<br/>3-axis acceleration"] --> P["Prepare input<br/>50 × 3 window"]
+  P --> I["Run inference<br/>double / single / other"]
+  I --> A["Act<br/>vibrate on double tap"]
+```
+
 
 Hardware: **PineTime** watch with a **Bosch BMA425** accelerometer. The question for always-on sensing: **how long can it run between charges?**
 
@@ -59,6 +66,20 @@ Same input (accelerometer window), same output (class). **Why ML?** Double taps 
 1000 accelerometers × 600 B/s = **600 kB/s** of raw data to the cloud.
 
 ### Training vs inference
+
+
+```mermaid
+flowchart LR
+  subgraph TR["Training (once, on a computer)"]
+    direction LR
+    LD["Labelled windows"] --> FIT["Fit model"] --> W[("Weights")]
+  end
+  subgraph INF["Inference (always, on the device)"]
+    direction LR
+    NW["New sensor window"] --> RUN["Apply model"] --> SC["Class scores"]
+  end
+  W --> RUN
+```
 
 - **Training**: labelled data → fit model → learn and save the **weights**.
 - **Inference**: new sensor window → apply the trained model → class scores.
@@ -91,6 +112,9 @@ The primary constraint for battery IoT is **average device power** (sensing + in
 
 {: .example }
 > PineTime battery: 3.8 V × 170–180 mAh ≈ **0.65–0.68 Wh**. Firmware improvements (InfiniTime 1.13) took battery life from **3–5 days to over 10 days**, which means average power fell to about 0.66 Wh / 240 h ≈ **2.7 mW**.
+
+{% include fig.html src="l19-battery.svg" caption="Battery life falls as 1 / average power; the firmware improvement moved the PineTime from ~4 to ~10 days." %}
+
 
 ## TinyML
 
@@ -138,6 +162,9 @@ Map 32-bit floats to 8-bit integer codes (symmetric example):
 >
 > 100 000 weights: **400 kB** in FP32 → **100 kB** in int8 (4×), before scale/metadata overhead.
 
+
+{% include fig.html src="l19-quantisation.svg" caption="Left: quantisation rounds weights to a grid. Right: model size and accuracy in the 2026 wearable study." %}
+
 **Quantisation-aware training (QAT):** if post-training int8 conversion hurts accuracy, train with **simulated int8 rounding and clipping** in the forward pass while keeping **full-precision weight updates**; then export the real int8 model for MCU kernels.
 
 {: .example }
@@ -171,6 +198,21 @@ Map 32-bit floats to 8-bit integer codes (symmetric example):
 
 Train a compact **student** to match a larger **teacher's class probabilities** (soft targets).
 
+```mermaid
+flowchart LR
+  X["Input window"] --> TCH["Teacher<br/>(large, frozen)"]
+  X --> STU["Student<br/>(small, trained)"]
+  TCH --> SOFT["Soft targets<br/>80 / 15 / 5 %"]
+  Y["True label"] --> LL["Label loss"]
+  STU --> LL
+  STU --> DL["Distillation loss"]
+  SOFT --> DL
+  LL --> SUM["label loss + λ · distillation loss"]
+  DL --> SUM
+  SUM -- "update student only" --> STU
+```
+
+
 | | Double tap | Single tap | Other |
 |:--|:--|:--|:--|
 | Hard label | 100% | 0% | 0% |
@@ -185,6 +227,21 @@ The soft target carries extra information: the teacher rates a single tap as **m
 > - $$ \eta $$ = learning rate, $$ \lambda $$ = distillation weight. **Only student weights update.**
 
 ## Deploying a TinyML application
+
+
+```mermaid
+flowchart TB
+  subgraph PC["Once, on a computer"]
+    direction LR
+    T["Train<br/>3 classes"] --> C["Compress + convert<br/>.tflite"] --> F["Build + flash<br/>firmware + model"]
+  end
+  subgraph MCU["Repeatedly, on the wearable"]
+    direction LR
+    R["Read sensor"] --> PP["Preprocess<br/>50 × 3"] --> INV["Invoke<br/>LiteRT Micro"] --> POST["Score ≥ 0.90?"] --> ACT["Vibrate"]
+  end
+  F --> R
+```
+<p class="figcap">Flash holds the firmware and model; RAM holds the current window and intermediate results.</p>
 
 **Once, on a computer:** train (3 motion classes) → **compress and export** for the MCU → **flash** model + firmware.
 

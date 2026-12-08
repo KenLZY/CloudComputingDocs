@@ -9,9 +9,9 @@ nav_order: 2
 {: .no_toc }
 
 What a protocol is, where HTTP fits, and the two IoT application protocols: MQTT and CoAP.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -79,6 +79,17 @@ Examples: Wi-Fi CSMA/CA (listen before talk), cellular handover, and the serial 
 
 ### Core concepts
 
+
+```mermaid
+flowchart LR
+  P1["Thermostat<br/>publisher"] -- "PUBLISH<br/>home/livingroom/temperature" --> B(("Broker"))
+  P2["Door sensor<br/>publisher"] -- "PUBLISH<br/>home/door/state" --> B
+  B -- "home/livingroom/#" --> S1["Dashboard<br/>subscriber"]
+  B -- "home/+/temperature" --> S2["HVAC controller<br/>subscriber"]
+  B -- "home/door/state" --> S3["Phone app<br/>subscriber"]
+```
+<p class="figcap">Publishers and subscribers never talk directly; the broker matches topics to subscriptions.</p>
+
 - **Publish / subscribe** with a **client / broker** model. Clients never talk directly to each other.
 - Operations: CONNECT/CONNACK, DISCONNECT, PUBLISH, SUBSCRIBE, PINGREQ (**keep-alive**).
 - Design: on top of **TCP** (reliable); **binary** headers (efficient to parse); **bi-directional**, event-driven; **push** from the broker (low latency); several **QoS** levels.
@@ -95,6 +106,24 @@ Examples: Wi-Fi CSMA/CA (listen before talk), cellular handover, and the serial 
 | **0** — at most once | No acknowledgement ("fire and forget") | PUBLISH |
 | **1** — at least once | Delivery acknowledged; **duplicates possible** | PUBLISH → PUBACK (resend with **DUP** flag if no PUBACK) |
 | **2** — exactly once | Delivery acknowledged, then release notified and acknowledged | PUBLISH → PUBREC → PUBREL → PUBCOMP |
+
+```mermaid
+sequenceDiagram
+  participant S as Sender
+  participant R as Receiver
+  Note over S,R: QoS 0, at most once
+  S->>R: PUBLISH
+  Note over S,R: QoS 1, at least once
+  S->>R: PUBLISH (packet id 7)
+  R-->>S: PUBACK (7)
+  Note over S,R: QoS 2, exactly once
+  S->>R: PUBLISH (packet id 8)
+  R-->>S: PUBREC (8)
+  S->>R: PUBREL (8)
+  R-->>S: PUBCOMP (8)
+```
+<p class="figcap">The three QoS flows for one hop. QoS 1 resends with the DUP flag if PUBACK doesn't arrive.</p>
+
 
 Notes from the specification (MQTT 3.1.1 §4.3):
 - The spec models delivery as **sender/receiver pairs** (publisher → broker, then broker → subscriber), not end to end.
@@ -182,6 +211,23 @@ REST is an **architectural style**, not a protocol. Services built in this style
 | Options, payload | variable | After a `0xFF` payload marker |
 
 ### Response patterns
+
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  Note over C,S: Piggybacked response
+  C->>S: CON GET /temp (MID 0x10, Token A)
+  S-->>C: ACK 2.05 Content "22.5" (MID 0x10, Token A)
+  Note over C,S: Separate response
+  C->>S: CON GET /temp (MID 0x11, Token B)
+  S-->>C: empty ACK (MID 0x11)
+  Note right of S: answer not ready yet
+  S->>C: CON 2.05 Content "22.6" (MID 0x2A, Token B)
+  C-->>S: ACK (MID 0x2A)
+```
+<p class="figcap">Message ID pairs a message with its ACK; the Token pairs the response with the request.</p>
 
 - **Piggybacked response**: the server's ACK **carries the response** in the same message.
 - **Separate response**: if the answer isn't ready, the server sends an **empty ACK** first (same Message ID), then later sends the response as a **new CON message with a new Message ID but the same Token**. The client ACKs that.

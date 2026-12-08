@@ -9,9 +9,9 @@ nav_order: 2
 {: .no_toc }
 
 Angle of arrival and triangulation, dead reckoning with particle filters, and statistical localisation: least squares, likelihood and maximum likelihood.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -43,6 +43,9 @@ Angle of arrival and triangulation, dead reckoning with particle filters, and st
 - **Far field**: the source is far, so wavefronts arriving at the array are **parallel**.
 - **Broadside**: the direction perpendicular to the array.
 - For a wave from angle $$ \alpha $$ (from broadside) hitting a uniform linear array with spacing $$ d $$, each next antenna has an **extra path** of $$ d \sin\alpha $$.
+
+
+{% include fig.html src="l12-aoa-geometry.svg" caption="A far-field wave reaches each antenna d·sin α later than its neighbour." %}
 
 An extra path produces a **phase shift**:
 
@@ -76,6 +79,9 @@ $$ P(\theta) = \left\lvert \mathbf{z}(\theta)^H \mathbf{y} \right\rvert^2 $$
 2. For each test angle, choose $$ \mathbf{z} = \mathbf{a}(\theta) $$ (e.g. the 30° trial uses $$ z = [1, -j, -1, j] $$).
 3. **Evaluate output power**; the angle with the **largest power** is the AoA estimate. The weights undo the phase steps so the copies add coherently.
 
+{% include fig.html src="l12-beamforming.svg" caption="Scanning the test angle: the weights line up with the true direction and the power peaks there." %}
+
+
 ### Triangulation
 
 | | **Intersection** | **Resection** |
@@ -100,6 +106,17 @@ Start from a **known position** and use **motion** to fill gaps until the next f
 Motion is measured by an **IMU** (see [L4](../embedded/l04-sensors)): accelerometer (m/s²), gyroscope (°/s), magnetometer (µT). Errors accumulate, so dead reckoning **drifts**.
 
 ### Sensor fusion: particle filter (Monte Carlo localisation)
+
+```mermaid
+flowchart LR
+  I["Scatter particles<br/>over possible positions"] --> MV["Move every particle<br/>by measured motion + noise"]
+  MV --> W["Weight by sensor match<br/>drop impossible ones"]
+  W --> RS["Resample:<br/>keep likely particles"]
+  RS --> C{"Converged?"}
+  C -- "no" --> MV
+  C -- "yes" --> E["Position estimate"]
+```
+
 
 Combine wireless localisation with dead reckoning:
 
@@ -197,6 +214,9 @@ $$ L_i(\mathbf{p}) = f_i\big(z_i - h_i(\mathbf{p})\big) $$
 
 **Joint likelihood** (independent errors) = product:
 
+
+{% include fig.html src="l12-likelihood.svg" caption="The same 4.2 m measurement makes a candidate 4.0 m away far more likely than one 6.0 m away." %}
+
 $$ L(\mathbf{p}) = \prod_i L_i(\mathbf{p}) $$
 
 | Candidate | Sensor 1 | Sensor 2 | Joint | NLL = −ln L |
@@ -221,6 +241,9 @@ The first term is constant and the factor ½ doesn't change the minimiser, so
 {: .formula }
 > $$ \hat{\mathbf{p}}_{\text{ML}} = \arg\min_{\mathbf{p}} J(\mathbf{p}), \qquad J(\mathbf{p}) = \sum_i \left(\frac{z_i - h_i(\mathbf{p})}{\sigma_i}\right)^2 $$
 > This is **weighted least squares** with weights $$ 1/\sigma_i^2 $$. Equal variances → ordinary least squares.
+
+{% include fig.html src="l12-wls-map.svg" caption="Weighted cost J over the room for the three-anchor example (anchors A, B, C)." %}
+
 
 {: .example }
 > **HW3 Q4 style.** Same ranges as before, now with σ: A–P 5.2 (σ 0.2), B–P 4.9 (σ 0.5), C–P 5.1 (σ 0.3). Test point with model ranges 5.0, 5.0, 5.0:

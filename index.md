@@ -6,12 +6,12 @@ permalink: /
 ---
 
 # 50.046 Cloud Computing & IoT
-{: .fs-9 }
+{: .fs-8 }
 
-Revision notes for every lecture in the module: from the transistors-and-buses view of an ESP32, through containers and IoT protocols, to localisation, radar, BLE, RFID and machine learning on tiny devices.
-{: .fs-6 .fw-300 }
+Revision notes for lectures 2–20 of the module: from the transistors-and-buses view of an ESP32, through containers and IoT protocols, to localisation, radar, BLE, RFID and machine learning on tiny devices.
+{: .fs-5 .fw-300 }
 
-[Start with Lecture 2](embedded/l02-embedded-devices-1){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
+[Start reading](embedded/l02-embedded-devices-1){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
 [Formula sheet](formula-sheet){: .btn .fs-5 .mb-4 .mb-md-0 }
 
 ---
@@ -21,7 +21,7 @@ Revision notes for every lecture in the module: from the transistors-and-buses v
 These pages condense the 50.046 lecture slides (2026 Term 7) into readable notes. Each lecture page has:
 
 - **Learning objectives** at the top, so you know what the lecture expects you to be able to do.
-- **Notes** organised by the lecture's own sections, with the definitions, diagrams-in-words and formulas you need.
+- **Notes** organised by the lecture's own sections, with diagrams, definitions and the formulas you need.
 - **Worked examples** reproduced from the slides, with every step shown.
 - **Check yourself** questions at the bottom, with collapsible answers, in the style of the homework.
 
@@ -29,7 +29,7 @@ The module is taught in two halves:
 
 | Half | Lecturer | Lectures |
 |:-----|:---------|:---------|
-| Embedded systems, IoT architecture, containers | Assoc. Prof. Jihong Park | L1 – L10 |
+| Embedded systems, IoT architecture, containers | Assoc. Prof. Jihong Park | L2 – L10 |
 | Localisation, wireless sensing, IoT networking, on-device AI | Asst. Prof. Seungnyun Kim | L11 – L20 |
 
 ## By the end of this course, you should be able to
@@ -50,7 +50,6 @@ The module is taught in two halves:
 
 | # | Topic | Section |
 |:--|:------|:--------|
-| L1 | [Course introduction](embedded/l01-introduction) | Embedded Systems |
 | L2 | [Embedded Devices I: processors, architecture, memory](embedded/l02-embedded-devices-1) | Embedded Systems |
 | L3 | [Embedded Devices II: UART, I²C, SPI, CAN, PWM](embedded/l03-embedded-devices-2) | Embedded Systems |
 | L4 | [Sensors and IMU sensor fusion](embedded/l04-sensors) | Embedded Systems |

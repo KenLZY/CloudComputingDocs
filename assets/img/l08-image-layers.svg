@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="597.42pt" height="227.736pt" viewBox="0 0 597.42 227.736" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 227.736 
+L 597.42 227.736 
+L 597.42 0 
+L 0 0 
+L 0 227.736 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.616 213.66 
+L 311.544 213.66 
+Q 312.66 213.66 312.66 212.5512 
+L 312.66 181.5048 
+Q 312.66 180.396 311.544 180.396 
+L 23.616 180.396 
+Q 22.5 180.396 22.5 181.5048 
+L 22.5 212.5512 
+Q 22.5 213.66 23.616 213.66 
+z
+" clip-path="url(#pd380c5dee2)" style="fill: #eeebee; stroke: #5c5962; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 23.616 173.7432 
+L 311.544 173.7432 
+Q 312.66 173.7432 312.66 172.6344 
+L 312.66 141.588 
+Q 312.66 140.4792 311.544 140.4792 
+L 23.616 140.4792 
+Q 22.5 140.4792 22.5 141.588 
+L 22.5 172.6344 
+Q 22.5 173.7432 23.616 173.7432 
+z
+" clip-path="url(#pd380c5dee2)" style="fill: #dbe7fb; stroke: #2869e6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 23.616 133.8264 
+L 311.544 133.8264 
+Q 312.66 133.8264 312.66 132.7176 
+L 312.66 101.6712 
+Q 312.66 100.5624 311.544 100.5624 
+L 23.616 100.5624 
+Q 22.5 100.5624 22.5 101.6712 
+L 22.5 132.7176 
+Q 22.5 133.8264 23.616 133.8264 
+z
+" clip-path="url(#pd380c5dee2)" style="fill: #dbe7fb; stroke: #2869e6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 23.616 93.9096 
+L 311.544 93.9096 
+Q 312.66 93.9096 312.66 92.8008 
+L 312.66 61.7544 
+Q 312.66 60.6456 311.544 60.6456 
+L 23.616 60.6456 
+Q 22.5 60.6456 22.5 61.7544 
+L 22.5 92.8008 
+Q 22.5 93.9096 23.616 93.9096 
+z
+" clip-path="url(#pd380c5dee2)" style="fill: #dbe7fb; stroke: #2869e6; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 23.616 53.9928 
+L 311.544 53.9928 
+Q 312.66 53.9928 312.66 52.884 
+L 312.66 21.8376 
+Q 312.66 20.7288 311.544 20.7288 
+L 23.616 20.7288 
+Q 22.5 20.7288 22.5 21.8376 
+L 22.5 52.884 
+Q 22.5 53.9928 23.616 53.9928 
+z
+" clip-path="url(#pd380c5dee2)" style="fill: #dcf3e6; stroke-dasharray: 5.18,2.24; stroke-dashoffset: 0; stroke: #26a269; stroke-width: 1.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 326.61 164.537196 
+Q 326.61 105.553928 326.61 48.359514 
+" clip-path="url(#pd380c5dee2)" style="fill: none; stroke: #dd2e2e; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 324.21 53.159514 
+L 326.61 48.359514 
+L 329.01 53.159514 
+z
+" clip-path="url(#pd380c5dee2)" style="fill: #dd2e2e; stroke: #dd2e2e; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 387.99 172.08 
+L 387.99 58.428 
+" clip-path="url(#pd380c5dee2)" style="fill: none; stroke: #2869e6; stroke-width: 1.5; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="167.58" y="200.665695" transform="rotate(-0 167.58 200.665695)">Host kernel (shared, not part of the image)</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="167.58" y="160.748895" transform="rotate(-0 167.58 160.748895)">Base image: debian (rootfs)</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="167.58" y="120.832095" transform="rotate(-0 167.58 120.832095)">Layer: RUN apt-get install emacs</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="167.58" y="80.915295" transform="rotate(-0 167.58 80.915295)">Layer: RUN apt-get install apache2</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="167.58" y="40.998495" transform="rotate(-0 167.58 40.998495)">Writable container layer (only the changes)</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #2869e6" transform="translate(396.36 108.683891)">read-only image layers</text>
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #2869e6" transform="translate(396.36 120.7835)">(shared by every container)</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: start; fill: #26a269" x="396.36" y="40.998495" transform="rotate(-0 396.36 40.998495)">read-write, per container</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #dd2e2e" transform="translate(332.19 144.756703)">copy-up</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #dd2e2e" transform="translate(332.19 155.646352)">on first</text>
+    <text style="font-size: 9px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #dd2e2e" transform="translate(332.19 166.536)">write</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #5c5962" transform="translate(396.36 189.192496)">lookups search top → bottom;</text>
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; fill: #5c5962" transform="translate(396.36 200.687125)">upper layer wins on conflicts</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd380c5dee2">
+   <rect x="5.76" y="5.76" width="585.9" height="216.216"/>
+  </clipPath>
+ </defs>
+</svg>

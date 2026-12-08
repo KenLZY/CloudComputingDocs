@@ -9,9 +9,9 @@ nav_order: 1
 {: .no_toc }
 
 An example IoT telemetry architecture, the seven layers and pillar design principles of the AWS IoT well-architected framework, and API gateways.
-{: .fs-6 .fw-300 }
+{: .fs-5 .fw-300 }
 
-<details open markdown="block">
+<details markdown="block">
   <summary>Table of contents</summary>
   {: .text-delta }
 1. TOC
@@ -28,6 +28,20 @@ An example IoT telemetry architecture, the seven layers and pillar design princi
 ---
 
 ## Example architecture: device telemetry
+
+
+```mermaid
+flowchart LR
+  D["Devices<br/>sensors + firmware"] -- "MQTT" --> GW["IoT endpoint<br/>(AWS IoT Core)"]
+  GW --> RE["Rules engine"]
+  RE --> Q["Stream / queue<br/>Kinesis, SQS"]
+  Q --> L["Serverless functions<br/>AWS Lambda"]
+  L --> HOT[("Hot store<br/>dashboards, alerts")]
+  L --> WARM[("Warm store<br/>recent history")]
+  Q --> COLD[("Cold store<br/>S3 archive")]
+  MGMT["Device management<br/>registry, config, OTA"] <--> GW
+```
+<p class="figcap">Telemetry path from device to hot, warm and cold storage.</p>
 
 A typical cloud IoT pipeline:
 
@@ -52,6 +66,18 @@ A typical cloud IoT pipeline:
 ## The seven layers (AWS IoT Lens)
 
 The AWS IoT Lens of the well-architected framework splits an IoT workload into **seven logical layers**:
+
+```mermaid
+flowchart LR
+  L1["1 · Design &<br/>Manufacturing"] --> L2["2 · Edge<br/>HW, firmware"]
+  L2 --> L3["3 · Provisioning<br/>identity, PKI"]
+  L3 --> L4["4 · Communication<br/>MQTT, IoT Core"]
+  L4 --> L5["5 · Ingestion<br/>rules, queues"]
+  L5 --> L6["6 · Analytics<br/>storage, ML"]
+  L6 --> L7["7 · Application<br/>management, users"]
+```
+<p class="figcap">The seven IoT Lens layers, from building the device to the apps that use its data.</p>
+
 
 | # | Layer | What it covers | Examples |
 |:--|:--|:--|:--|
@@ -99,6 +125,19 @@ A **gateway** is a network node that connects two different networks and **trans
 Roughly: an **API gateway** fronts **services**; an **application gateway** fronts **resources and data**.
 
 ### Three main functions
+
+```mermaid
+flowchart LR
+  C["Client"] -->|"one endpoint<br/>api.example.com"| G["API gateway<br/>auth · rate limit · cache<br/>TLS · logging"]
+  G -->|"route /devices"| S1["Device service"]
+  G -->|"route /alerts"| S2["Alert service"]
+  G -->|"aggregate"| S3["Profile service"]
+  S1 --> DB1[("DB")]
+  S2 --> DB2[("DB")]
+  S3 --> DB3[("DB")]
+```
+<p class="figcap">Routing hides services behind one endpoint, aggregation fans one request out, and offloading moves shared work into the gateway.</p>
+
 
 1. **Routing**: route incoming requests to back-end services. Clients see **one endpoint** (one URL) and the services stay hidden. Improves availability, because the gateway can route around a failed instance.
 2. **Aggregation**: take **one client request** and fan it out to **several back-end services** (e.g. distributed databases), then combine the results into one response.

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="531.02957pt" height="189.145445pt" viewBox="0 0 531.02957 189.145445" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 189.145445 
+L 531.02957 189.145445 
+L 531.02957 -0 
+L 0 -0 
+L 0 189.145445 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 23.06957 166.075875 
+L 251.342298 166.075875 
+L 251.342298 21.931875 
+L 23.06957 21.931875 
+L 23.06957 166.075875 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 23.06957 166.075875 
+L 68.724116 166.075875 
+L 68.724116 21.931875 
+L 23.06957 21.931875 
+z
+" clip-path="url(#p4fea9ad3be)" style="fill: #dbe7fb; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 68.724116 166.075875 
+L 114.378661 166.075875 
+L 114.378661 21.931875 
+L 68.724116 21.931875 
+z
+" clip-path="url(#p4fea9ad3be)" style="fill: #fdebd3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 114.378661 166.075875 
+L 160.033207 166.075875 
+L 160.033207 21.931875 
+L 114.378661 21.931875 
+z
+" clip-path="url(#p4fea9ad3be)" style="fill: #dbe7fb; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 160.033207 166.075875 
+L 205.687752 166.075875 
+L 205.687752 21.931875 
+L 160.033207 21.931875 
+z
+" clip-path="url(#p4fea9ad3be)" style="fill: #fdebd3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 205.687752 166.075875 
+L 251.342298 166.075875 
+L 251.342298 21.931875 
+L 205.687752 21.931875 
+z
+" clip-path="url(#p4fea9ad3be)" style="fill: #dbe7fb; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="137.205934" y="180.732125" transform="rotate(-0 137.205934 180.732125)">Time</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="text_2">
+     <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="16.41625" y="94.003875" transform="rotate(-90 16.41625 94.003875)">Frequency</text>
+    </g>
+   </g>
+   <g id="patch_8">
+    <path d="M 23.06957 166.075875 
+L 23.06957 21.931875 
+" style="fill: none; stroke: #5c5962; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 23.06957 166.075875 
+L 251.342298 166.075875 
+" style="fill: none; stroke: #5c5962; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="45.896843" y="97.459686" transform="rotate(-0 45.896843 97.459686)">Data</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="91.551388" y="97.459686" transform="rotate(-0 91.551388 97.459686)">Sensing</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="137.205934" y="97.459686" transform="rotate(-0 137.205934 97.459686)">Data</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="182.860479" y="97.459686" transform="rotate(-0 182.860479 97.459686)">Sensing</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="228.515025" y="97.459686" transform="rotate(-0 228.515025 97.459686)">Data</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="137.205934" y="15.931875" transform="rotate(-0 137.205934 15.931875)">Time division: same band, take turns</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_10">
+    <path d="M 296.996843 166.075875 
+L 525.26957 166.075875 
+L 525.26957 21.931875 
+L 296.996843 21.931875 
+L 296.996843 166.075875 
+z
+" style="fill: none"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 296.996843 94.003875 
+L 525.26957 94.003875 
+L 525.26957 21.931875 
+L 296.996843 21.931875 
+z
+" clip-path="url(#p8b94c0db96)" style="fill: #fdebd3; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 296.996843 166.075875 
+L 525.26957 166.075875 
+L 525.26957 94.003875 
+L 296.996843 94.003875 
+z
+" clip-path="url(#p8b94c0db96)" style="fill: #dbe7fb; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="text_9">
+     <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="411.133207" y="180.732125" transform="rotate(-0 411.133207 180.732125)">Time</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="text_10">
+     <text style="font-size: 11px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="290.343523" y="94.003875" transform="rotate(-90 290.343523 94.003875)">Frequency</text>
+    </g>
+   </g>
+   <g id="patch_13">
+    <path d="M 296.996843 166.075875 
+L 296.996843 21.931875 
+" style="fill: none; stroke: #5c5962; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 296.996843 166.075875 
+L 525.26957 166.075875 
+" style="fill: none; stroke: #5c5962; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="411.133207" y="61.423686" transform="rotate(-0 411.133207 61.423686)">Sensing band</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="411.133207" y="133.495686" transform="rotate(-0 411.133207 133.495686)">Data band</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle; fill: #27262b" x="411.133207" y="15.931875" transform="rotate(-0 411.133207 15.931875)">Frequency division: same time, split band</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4fea9ad3be">
+   <rect x="23.06957" y="21.931875" width="228.272727" height="144.144"/>
+  </clipPath>
+  <clipPath id="p8b94c0db96">
+   <rect x="296.996843" y="21.931875" width="228.272727" height="144.144"/>
+  </clipPath>
+ </defs>
+</svg>
