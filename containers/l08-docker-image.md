@@ -117,6 +117,12 @@ If two layers contain the same path (say `/a`), the container searches **top to 
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l08" %}
+
 ## Check yourself
 
 <details markdown="block">

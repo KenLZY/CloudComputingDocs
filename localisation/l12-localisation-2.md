@@ -258,6 +258,12 @@ The first term is constant and the factor ½ doesn't change the minimiser, so
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l12" %}
+
 ## Check yourself
 
 <details markdown="block">

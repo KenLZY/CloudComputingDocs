@@ -243,6 +243,12 @@ Radar watching pedestrians, bicycles and vehicles approaching a **60 GHz mmWave*
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l15" %}
+
 ## Check yourself
 
 <details markdown="block">

@@ -289,6 +289,12 @@ Adds link **data rate**: airtime per delivered packet including retries.
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l17" %}
+
 ## Check yourself
 
 <details markdown="block">

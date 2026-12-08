@@ -23,6 +23,7 @@ These pages condense the 50.046 lecture slides (2026 Term 7) into readable notes
 - **Learning objectives** at the top, so you know what the lecture expects you to be able to do.
 - **Notes** organised by the lecture's own sections, with diagrams, definitions and the formulas you need.
 - **Worked examples** reproduced from the slides, with every step shown.
+- **Flashcards** for quick recall, on every lecture page and as a combined deck on each section page.
 - **Check yourself** questions at the bottom, with collapsible answers, in the style of the homework.
 
 The module is taught in two halves:

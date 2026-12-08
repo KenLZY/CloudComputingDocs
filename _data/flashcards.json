@@ -1,0 +1,993 @@
+{
+ "l02": {
+  "title": "L2 · Embedded Devices I",
+  "cards": [
+   {
+    "q": "What is an embedded system?",
+    "a": "A purpose-built hardware + software system for one dedicated application, so it minimises cost, size and energy and is resource constrained."
+   },
+   {
+    "q": "MCU vs MPU in one line each?",
+    "a": "MCU: processor + memory + I/O on one chip, application specific, low power, optimised for latency.\nMPU: general-purpose processor needing external parts, optimised for throughput, runs a full OS."
+   },
+   {
+    "q": "von Neumann vs Harvard?",
+    "a": "von Neumann: instructions and data share one memory and one bus.\nHarvard: separate memories and two buses → more bandwidth (fetch + data access together)."
+   },
+   {
+    "q": "RISC vs CISC trade-off?",
+    "a": "RISC: compact uniform instructions, easy pipelining, more lines of code (bigger footprint).\nCISC: many addressing modes, high code density, often hand-optimised."
+   },
+   {
+    "q": "ESP32 processor core: ISA and architecture?",
+    "a": "Xtensa LX6: RISC ISA, Harvard architecture, 32-bit, up to 240 MHz, two cores (protocol + application)."
+   },
+   {
+    "q": "The four integration levels of the course board?",
+    "a": "0: Xtensa LX6 core → 1: ESP32-D0WD chip (SoC) → 2: WROVER-B module (SoM, adds flash + PSRAM) → 3: MakePython dev board."
+   },
+   {
+    "q": "SRAM vs DRAM cell and refresh?",
+    "a": "SRAM: 6 transistors, no refresh, fast, low density.\nDRAM: 1 transistor + 1 capacitor, charge leaks so needs refresh, dense and cheap."
+   },
+   {
+    "q": "What is PSRAM?",
+    "a": "DRAM with a built-in self-refresh circuit, so it behaves like SRAM to the user."
+   },
+   {
+    "q": "EEPROM vs Flash?",
+    "a": "EEPROM erases byte by byte; Flash is faster and denser but erases in large blocks."
+   },
+   {
+    "q": "ESP32 on-chip SRAM vs QSPI bandwidth?",
+    "a": "SRAM: 32 bit × 240 MHz = 960 MB/s.\nQSPI flash/PSRAM: 4 bit × 80 MHz = 40 MB/s → 24× slower."
+   },
+   {
+    "q": "How does the ESP32 hide slow external flash?",
+    "a": "The flash MMU maps flash into the instruction space, and accesses are cached in 2 × 32 KB of SRAM0."
+   },
+   {
+    "q": "Does the ESP32 chip have on-chip flash?",
+    "a": "No. 448 KB ROM and 520 KB SRAM on chip; flash (up to 16 MB) and PSRAM (up to 8 MB) are external via QSPI."
+   }
+  ]
+ },
+ "l03": {
+  "title": "L3 · Embedded Devices II",
+  "cards": [
+   {
+    "q": "Simplex vs half- vs full-duplex?",
+    "a": "Simplex: one way only (TV).\nHalf-duplex: both ways, not at once (walkie-talkie).\nFull-duplex: both ways at once (phone call)."
+   },
+   {
+    "q": "UART frame fields?",
+    "a": "Idle high → start bit 0 → 5–9 data bits LSB first → optional parity → stop bit 1."
+   },
+   {
+    "q": "Why must UART devices agree on the baud rate?",
+    "a": "UART is asynchronous: there is no clock wire, so each side times bits from its own clock."
+   },
+   {
+    "q": "'a' = 0x61, 7 data bits, even parity: data order and parity bit?",
+    "a": "0x61 = 1100001. Sent LSB first: 1 0 0 0 0 1 1. Three 1s → parity bit 1 (makes it even)."
+   },
+   {
+    "q": "I²C wires and line type?",
+    "a": "SDA (data) and SCL (clock); open-drain with pull-up resistors; multi-master, multi-slave."
+   },
+   {
+    "q": "I²C START and STOP conditions?",
+    "a": "START: SDA falls while SCL is high.\nSTOP: SDA rises while SCL is high.\nOtherwise SDA only changes while SCL is low."
+   },
+   {
+    "q": "Bits on the wire to send 10 bytes over I²C?",
+    "a": "Address + R/W̄ + ACK = 9, then 9 per byte (8 + ACK) → 9 + 90 = 99 clocks ≈ 0.99 ms at 100 kHz."
+   },
+   {
+    "q": "SPI's four lines?",
+    "a": "SCLK (clock), MOSI (master out, slave in), MISO (master in, slave out), CS/SS (chip select, active low)."
+   },
+   {
+    "q": "SPI mode = ? Mode 0 means?",
+    "a": "Mode = 2·CPOL + CPHA. Mode 0: clock idles low, sample on rising edge, shift on falling edge."
+   },
+   {
+    "q": "SPI daisy chain wiring?",
+    "a": "MOSI → SDI1, SDO1 → SDI2, …, last SDO → MISO; SCLK and one CS shared. Data shifts through every slave."
+   },
+   {
+    "q": "CAN dominant vs recessive?",
+    "a": "Dominant = logic 0, CANH ≈ 3.5 V, CANL ≈ 1.5 V (ΔV ≈ 2 V).\nRecessive = logic 1, both ≈ 2.5 V (ΔV ≈ 0)."
+   },
+   {
+    "q": "How does CAN arbitration pick a winner?",
+    "a": "Bitwise on the ID over a wired-AND bus: a node sending 1 that reads 0 drops out. Lowest ID wins."
+   },
+   {
+    "q": "PWM average voltage?",
+    "a": "V_out = V_in × duty cycle, duty = t_on / T. e.g. 3.3 V × 25% = 0.825 V."
+   }
+  ]
+ },
+ "l04": {
+  "title": "L4 · Sensors",
+  "cards": [
+   {
+    "q": "What is a transducer?",
+    "a": "A device where a change in one physical domain produces a corresponding change in another (e.g. pressure → voltage)."
+   },
+   {
+    "q": "Three properties of an ideal sensor?",
+    "a": "Linear transfer function; insensitive to other properties; does not influence what it measures."
+   },
+   {
+    "q": "Name five real-sensor imperfections.",
+    "a": "Non-linearity, saturation, drift, hysteresis, cross-sensitivity (plus noise)."
+   },
+   {
+    "q": "Precision vs accuracy?",
+    "a": "Precision: how close repeated readings are to each other.\nAccuracy: how close their average is to the true value."
+   },
+   {
+    "q": "What does each IMU sensor measure?",
+    "a": "Accelerometer: linear acceleration (m/s²).\nGyroscope: angular velocity (°/s).\nMagnetometer: magnetic field (µT)."
+   },
+   {
+    "q": "What does an accelerometer read at rest?",
+    "a": "The gravity vector pointing up, magnitude 1 g = 9.81 m/s² (plus noise)."
+   },
+   {
+    "q": "Physical principle of a MEMS gyroscope?",
+    "a": "The Coriolis effect: a vibrating mass in a rotating frame feels a force ⊥ to its velocity and the rotation axis."
+   },
+   {
+    "q": "Why does an integrated gyro angle drift?",
+    "a": "A constant bias b integrates to an error b·t that grows linearly with time."
+   },
+   {
+    "q": "HW1 Q4: true 36 °/s, bias +10 °/s, after 5 s?",
+    "a": "Measured 46 °/s → 230° vs true 180° → 50° drift. After stopping it keeps rising at 10 °/s."
+   },
+   {
+    "q": "Accelerometer-only tilt: strength and weakness?",
+    "a": "No drift (gravity is fixed) but noisy, and wrong while the device accelerates."
+   },
+   {
+    "q": "Complementary filter equation?",
+    "a": "θ = α(θ_prev + ω̃Δt) + (1 − α)·θ_acc, with α ≈ 0.98."
+   },
+   {
+    "q": "Which sensor is high-passed in the complementary filter?",
+    "a": "The gyro (removes slow drift). The accelerometer is low-passed (removes fast noise)."
+   }
+  ]
+ },
+ "l05": {
+  "title": "L5 · IoT Framework",
+  "cards": [
+   {
+    "q": "The seven IoT Lens layers in order?",
+    "a": "Design & Manufacturing → Edge → Provisioning → Communication → Ingestion → Analytics → Application."
+   },
+   {
+    "q": "Provisioning layer covers what?",
+    "a": "Unique device identities via PKI (keys, certificates, CA), configuration workflow, maintenance and decommissioning."
+   },
+   {
+    "q": "Ingestion layer: purpose and examples?",
+    "a": "Collect device data and decouple communication from processing. e.g. IoT rules engine, Kinesis, SQS, Greengrass."
+   },
+   {
+    "q": "Hot / warm / cold storage?",
+    "a": "Hot: recent, low latency (dashboards, alerts).\nWarm: recent history, occasional queries.\nCold: cheap archive (object store like S3)."
+   },
+   {
+    "q": "What does 'serverless' mean?",
+    "a": "You run functions on demand (e.g. AWS Lambda); the provider manages servers and scaling."
+   },
+   {
+    "q": "Five general IoT design principles?",
+    "a": "Decouple ingestion from processing; design for offline; lean data at the edge, enrich in cloud; handle personalisation; regular status checks."
+   },
+   {
+    "q": "Name the five well-architected pillars.",
+    "a": "Operational excellence, Security, Reliability, Performance efficiency, Cost optimisation."
+   },
+   {
+    "q": "Reliability pillar principles?",
+    "a": "Simulate devices at production scale; buffer rules-engine output with streams/queues; design for failure."
+   },
+   {
+    "q": "Three main gateway functions?",
+    "a": "Routing (one endpoint → services), Aggregation (one request → many services), Offloading (shared work in the gateway)."
+   },
+   {
+    "q": "Examples of offloaded gateway functions?",
+    "a": "Auth, rate limiting, retries, circuit breaking, caching, compression, SSL/TLS offloading, logging."
+   }
+  ]
+ },
+ "l06": {
+  "title": "L6 · IoT Protocols",
+  "cards": [
+   {
+    "q": "What does a protocol define?",
+    "a": "The format and order of messages between entities, and the actions taken on sending/receiving them."
+   },
+   {
+    "q": "MQTT runs on? CoAP runs on?",
+    "a": "MQTT: TCP (reliable, connection-based).\nCoAP: UDP (with optional reliability)."
+   },
+   {
+    "q": "MQTT communication model?",
+    "a": "Publish/subscribe through a broker; clients never talk directly. Decoupled in space, time and synchronisation."
+   },
+   {
+    "q": "MQTT QoS 0 / 1 / 2 flows?",
+    "a": "0: PUBLISH.\n1: PUBLISH → PUBACK (may duplicate).\n2: PUBLISH → PUBREC → PUBREL → PUBCOMP (exactly once)."
+   },
+   {
+    "q": "Is MQTT QoS end-to-end?",
+    "a": "No, it is per hop. A subscriber with lower QoS receives at its own lower level."
+   },
+   {
+    "q": "MQTT wildcards + and #?",
+    "a": "+ matches exactly one level (a/+/c).\n# matches all remaining levels and must be last (a/#)."
+   },
+   {
+    "q": "Retained message?",
+    "a": "Broker keeps the last message on a topic and sends it immediately to new subscribers. Clear it with an empty retained publish."
+   },
+   {
+    "q": "Last Will and Testament?",
+    "a": "Set at CONNECT; the broker publishes it if the client disconnects ungracefully."
+   },
+   {
+    "q": "REST: nouns, verbs, content types?",
+    "a": "Nouns: resources in URIs. Verbs: GET, POST, PUT, DELETE. Content: JSON, XML, HTML…"
+   },
+   {
+    "q": "CoAP's four message types?",
+    "a": "CON (confirmable), NON (non-confirmable), ACK, RST."
+   },
+   {
+    "q": "CoAP Message ID vs Token?",
+    "a": "Message ID pairs a message with its ACK/RST (duplicate detection). Token pairs a response with its request."
+   },
+   {
+    "q": "Piggybacked vs separate CoAP response?",
+    "a": "Piggybacked: response rides in the ACK.\nSeparate: empty ACK first, later a new CON with a new Message ID but the same Token."
+   }
+  ]
+ },
+ "l07": {
+  "title": "L7 · Container Fundamentals",
+  "cards": [
+   {
+    "q": "Three properties of a container?",
+    "a": "Lightweight (shared kernel, copy-on-write), portable (image = unit of deployment), self-contained (namespaces + cgroups)."
+   },
+   {
+    "q": "Container vs VM: kernel?",
+    "a": "Containers share the host kernel; each VM boots its own guest OS kernel on a hypervisor."
+   },
+   {
+    "q": "Container vs VM: startup, size, density, isolation?",
+    "a": "Containers: fast, small, high density, lower (but sufficient) isolation. VMs: slow, large, low density, high isolation."
+   },
+   {
+    "q": "Which Linux features give isolation and limits?",
+    "a": "Namespaces (isolation: what you can see) and cgroups (limits: how much you can use)."
+   },
+   {
+    "q": "Microservice architecture in three points?",
+    "a": "Each service does one task; built/deployed/scaled independently; separate processes talking over APIs."
+   },
+   {
+    "q": "Who sets container standards? Which two specs?",
+    "a": "The Open Container Initiative (OCI): runtime spec and image format spec."
+   },
+   {
+    "q": "Container runtime vs management tool?",
+    "a": "Runtime actually runs containers (like the JRE); management tool gives the CLI (like the java command, e.g. docker)."
+   },
+   {
+    "q": "What is a Docker image?",
+    "a": "A read-only template for creating containers: code + runtime + dependencies + libraries."
+   },
+   {
+    "q": "What is a registry?",
+    "a": "A repository to store and share images, e.g. Docker Hub."
+   },
+   {
+    "q": "Orchestration engine's job?",
+    "a": "Make container microservices dynamic, available and scalable: scheduling, cluster definition, service discovery (e.g. Kubernetes)."
+   }
+  ]
+ },
+ "l08": {
+  "title": "L8 · Docker Image",
+  "cards": [
+   {
+    "q": "What makes an image a base image?",
+    "a": "Built FROM scratch and meant to be extended by other images (e.g. hello-world, or a Linux distro like centos)."
+   },
+   {
+    "q": "Kernel space vs user space filesystems?",
+    "a": "Kernel space = bootfs (bootloader + kernel). User space = rootfs (/bin, /etc, /lib…)."
+   },
+   {
+    "q": "Why can Docker run Ubuntu and CentOS on one host?",
+    "a": "Distros differ only in their rootfs (user space); both use the shared host kernel."
+   },
+   {
+    "q": "uname -r inside a CentOS container shows?",
+    "a": "The host's kernel version. A container cannot upgrade its kernel."
+   },
+   {
+    "q": "What's inside the hello-world image?",
+    "a": "One statically linked binary FROM scratch: no shell, no /bin, no /lib."
+   },
+   {
+    "q": "How to inspect an image that exits instantly?",
+    "a": "docker create, then docker export (or docker cp) the container's filesystem."
+   },
+   {
+    "q": "Why are images layered?",
+    "a": "Resource sharing: many images reuse the same base layers, stored once on disk and in memory."
+   },
+   {
+    "q": "Copy-on-write?",
+    "a": "Image layers are read-only. A file is copied up into the container's writable layer only when it is modified."
+   },
+   {
+    "q": "Two layers contain /a. Which wins?",
+    "a": "The upper layer: lookups search top to bottom."
+   },
+   {
+    "q": "What does the container's writable layer hold?",
+    "a": "Only the changes made by that container."
+   }
+  ]
+ },
+ "l09": {
+  "title": "L9 · Docker Container I",
+  "cards": [
+   {
+    "q": "docker commit: three steps?",
+    "a": "Run a container → modify it → docker commit <container> <new image>."
+   },
+   {
+    "q": "Why avoid docker commit?",
+    "a": "Manual and error-prone, and hard to audit (malicious changes can hide)."
+   },
+   {
+    "q": "RUN vs CMD vs ENTRYPOINT?",
+    "a": "RUN: build time, bakes a layer.\nCMD: default run-time command, replaced by run args.\nENTRYPOINT: always runs; CMD becomes its default args."
+   },
+   {
+    "q": "ENTRYPOINT [\"echo\",\"Hello\"], CMD [\"world\"]: docker run img SUTD?",
+    "a": "Prints 'Hello SUTD'. Run args replace CMD, ENTRYPOINT stays."
+   },
+   {
+    "q": "When is the Docker build cache invalidated?",
+    "a": "From the first changed instruction downwards: everything after it rebuilds."
+   },
+   {
+    "q": "Best ordering for cache efficiency?",
+    "a": "Rarely-changing steps (install packages) first, often-changing steps (copy code) last."
+   },
+   {
+    "q": "docker run vs docker create?",
+    "a": "create only makes the container (state 'created'); run = create + start."
+   },
+   {
+    "q": "docker ps vs docker ps -a?",
+    "a": "ps: running only. ps -a: all states, including exited."
+   },
+   {
+    "q": "Short container ID?",
+    "a": "The first 12 characters of the 64-character long ID."
+   },
+   {
+    "q": "attach vs exec?",
+    "a": "attach: connect to the main process's stdin/stdout, no new process.\nexec: start a new process (e.g. bash) inside."
+   },
+   {
+    "q": "Detach from attach without stopping?",
+    "a": "Ctrl-P then Ctrl-Q."
+   },
+   {
+    "q": "Read files from a container that never stays running?",
+    "a": "docker create it, then docker cp container:/ /local/path."
+   }
+  ]
+ },
+ "l10": {
+  "title": "L10 · Docker Container II",
+  "cards": [
+   {
+    "q": "-m vs --memory-swap?",
+    "a": "-m: RAM limit. --memory-swap: RAM + swap total. -m 200M --memory-swap=300M → 100 MB swap."
+   },
+   {
+    "q": "Stress worker allocates 310 MB with -m 200M --memory-swap=300M?",
+    "a": "Exceeds 300 MB total → the process is OOM-killed and the container exits."
+   },
+   {
+    "q": "Are CPU shares absolute?",
+    "a": "No, relative weights (default 1024), only enforced under contention. 1024 vs 512 → 2:1 split."
+   },
+   {
+    "q": "Container A paused, B has fewer shares. B's CPU?",
+    "a": "B can use the whole CPU: idle shares are redistributed."
+   },
+   {
+    "q": "Block I/O controls?",
+    "a": "--blkio-weight (relative priority), and bps / iops absolute limits per device."
+   },
+   {
+    "q": "Where are cgroup settings?",
+    "a": "/sys/fs/cgroup/ (v1: per-controller folders named by long container ID; v2: unified hierarchy)."
+   },
+   {
+    "q": "Six namespace types?",
+    "a": "mnt, pid, net, uts, user, ipc."
+   },
+   {
+    "q": "UTS namespace demo?",
+    "a": "Each container gets its own hostname (default: short ID; set with -h)."
+   },
+   {
+    "q": "PID namespace demo?",
+    "a": "Host ps axf shows container processes; inside, ps shows only the container's processes starting at PID 1."
+   },
+   {
+    "q": "--restart always: exit 0, exit 1, docker stop, daemon restart?",
+    "a": "Restarts on exit 0 and exit 1; stays stopped after docker stop; comes back after a daemon restart."
+   },
+   {
+    "q": "--restart always vs unless-stopped after a daemon restart?",
+    "a": "always restarts even if you had stopped it; unless-stopped keeps a manually stopped container stopped."
+   }
+  ]
+ },
+ "l11": {
+  "title": "L11 · Localisation I",
+  "cards": [
+   {
+    "q": "Device-based vs network-based localisation?",
+    "a": "Device-based: the device uses anchors' signals to find itself (GPS).\nNetwork-based: anchors use the device's signal to find it."
+   },
+   {
+    "q": "Identity-based localisation: pro and con?",
+    "a": "Accurate near an anchor and reliable; needs many anchors for fine resolution."
+   },
+   {
+    "q": "Fingerprinting: three steps?",
+    "a": "Collect sensor data at known spots → store as fingerprints → match live data against the database."
+   },
+   {
+    "q": "Fingerprinting: pro and con?",
+    "a": "Accurate indoors with few anchors; not scalable, needs extensive surveys, sensitive to environment changes."
+   },
+   {
+    "q": "Entropy of M equally likely locations?",
+    "a": "H = log₂ M bits. Information gain = H_before − H_after."
+   },
+   {
+    "q": "4 rooms, AP1 leaves 2 candidates, AP2 leaves 1. Gains?",
+    "a": "2 → 1 bit (gain 1 bit), then 1 → 0 bits (gain 1 more)."
+   },
+   {
+    "q": "Two problems with RSSI ranging?",
+    "a": "Small power errors → large distance errors at long range (P ∝ 1/d²); multipath causes big fluctuations."
+   },
+   {
+    "q": "ToF range one-way vs round trip?",
+    "a": "One-way d = c·t. Round trip d = c·t / 2."
+   },
+   {
+    "q": "Why does GPS need 4 satellites?",
+    "a": "Unknowns are x, y, z plus the receiver's clock offset."
+   },
+   {
+    "q": "TDoA locus with Δd = 0? With Δd ≠ 0?",
+    "a": "Δd = 0: perpendicular bisector. Δd ≠ 0: a hyperbola with the two anchors as foci."
+   },
+   {
+    "q": "HW3 Q3: 2a = 10, c = 13. b²? Equation?",
+    "a": "b² = c² − a² = 169 − 25 = 144 → x²/25 − y²/144 = 1."
+   },
+   {
+    "q": "Why use TDoA?",
+    "a": "Differencing cancels unknown common offsets (transmit time, device clock, transmit power)."
+   }
+  ]
+ },
+ "l12": {
+  "title": "L12 · Localisation II",
+  "cards": [
+   {
+    "q": "Phase step between adjacent antennas (AoA)?",
+    "a": "φ = (2π/λ)·d·sin α, from the extra path d·sin α."
+   },
+   {
+    "q": "Steering vector?",
+    "a": "a(α) = [1, e^(−jφ), e^(−j2φ), …]: unit-magnitude entries, only the phase changes."
+   },
+   {
+    "q": "4 antennas, extra path λ/4: steering entries?",
+    "a": "1, −j, −1, j (phase steps of −90°)."
+   },
+   {
+    "q": "How does beamforming estimate AoA?",
+    "a": "For each test angle use weights z = a(θ), compute P(θ) = |zᴴy|², pick the angle with maximum power."
+   },
+   {
+    "q": "Intersection vs resection?",
+    "a": "Intersection: known observers sight an unknown landmark.\nResection: an unknown observer sights known landmarks."
+   },
+   {
+    "q": "Dead reckoning?",
+    "a": "Start from a known position and integrate motion (IMU) until the next fix. Errors accumulate."
+   },
+   {
+    "q": "Particle filter loop?",
+    "a": "Scatter particles → move by measured motion → weight/drop by sensor match → resample → repeat until converged."
+   },
+   {
+    "q": "Least-squares localisation objective?",
+    "a": "Minimise Σ (zᵢ − hᵢ(p))², the squared residuals. Needs no noise distribution."
+   },
+   {
+    "q": "Limitation of ordinary LS?",
+    "a": "Weights every residual equally even when sensors differ in precision."
+   },
+   {
+    "q": "Gaussian likelihood of a residual r?",
+    "a": "L = (1/(√(2π)σ))·exp(−r²/(2σ²))."
+   },
+   {
+    "q": "Why minimise NLL instead of maximising L?",
+    "a": "Products of small numbers underflow; −ln turns products into sums. Same optimum."
+   },
+   {
+    "q": "Gaussian ML equals?",
+    "a": "Weighted least squares: minimise Σ ((zᵢ − hᵢ(p))/σᵢ)². Equal σ → ordinary LS."
+   }
+  ]
+ },
+ "l13": {
+  "title": "L13 · UWB Localisation",
+  "cards": [
+   {
+    "q": "Why is UWB good for ToF ranging?",
+    "a": "~500 MHz bandwidth → very short pulses → fine timing resolution (≈ 2 ns)."
+   },
+   {
+    "q": "Discrete cross-correlation score?",
+    "a": "C[k] = Σ p[n]·r[n+k]: match score of the known reference at each trial shift."
+   },
+   {
+    "q": "Which correlation peak gives the range?",
+    "a": "The earliest peak above the detection threshold (direct path), not the largest."
+   },
+   {
+    "q": "Timing resolution vs bandwidth?",
+    "a": "Δt ≈ 1/B. 500 MHz → 2 ns; 20 MHz Wi-Fi → 50 ns."
+   },
+   {
+    "q": "SP1 packet fields in order?",
+    "a": "SYNC → SFD → STS → PHR → PSDU."
+   },
+   {
+    "q": "Role of SYNC, SFD, STS?",
+    "a": "SYNC: detect the packet. SFD: locate the ranging marker. STS: secure, refined arrival time."
+   },
+   {
+    "q": "Where is the RMARKER in SP1?",
+    "a": "At the end of the SFD / start of the STS."
+   },
+   {
+    "q": "Why is one-way ranging hard without sync?",
+    "a": "The receive − transmit difference = flight time + clock offset; one packet only gives their sum."
+   },
+   {
+    "q": "SS-TWR formula?",
+    "a": "ToF = (T_round − T_reply) / 2. e.g. (120 − 100)/2 = 10 ns → 3 m."
+   },
+   {
+    "q": "Why does SS-TWR cancel clock offset?",
+    "a": "Each interval is measured on a single clock, so the fixed offset subtracts out."
+   },
+   {
+    "q": "What does SS-TWR not cancel?",
+    "a": "Clock-rate (frequency) error, which scales with the reply delay."
+   },
+   {
+    "q": "DS-TWR formula?",
+    "a": "ToF = (R_A·R_B − D_A·D_B) / (R_A + R_B + D_A + D_B)."
+   }
+  ]
+ },
+ "l14": {
+  "title": "L14 · Radar",
+  "cards": [
+   {
+    "q": "Localisation vs wireless sensing?",
+    "a": "Localisation: known connected device.\nSensing: unknown, unconnected target via echoes."
+   },
+   {
+    "q": "Monostatic vs bistatic radar?",
+    "a": "Monostatic: Tx and Rx at one site (shared reference, Tx leakage).\nBistatic: separate sites (flexible, sync errors)."
+   },
+   {
+    "q": "Echo observation → target parameter?",
+    "a": "Delay → range. Doppler shift → radial velocity. Phase across antennas → angle."
+   },
+   {
+    "q": "Radar range from round-trip delay τ?",
+    "a": "R = c·τ / 2."
+   },
+   {
+    "q": "Monostatic Doppler shift?",
+    "a": "f_D = 2v/λ, v = radial velocity toward the radar."
+   },
+   {
+    "q": "How is Doppler measured from echoes?",
+    "a": "Relative phase grows at 2π·f_D; unwrap phase over pulses and fit a straight line. Slope = 2π·f_D."
+   },
+   {
+    "q": "Micro-Doppler?",
+    "a": "Extra Doppler from moving target parts (limbs, rotors), seen in a spectrogram."
+   },
+   {
+    "q": "Why FMCW over short-pulse ToF?",
+    "a": "Mixing echo with the transmit chirp gives a low beat frequency → much lower ADC rate for the same range resolution."
+   },
+   {
+    "q": "FMCW beat frequency (stationary target)?",
+    "a": "f_b = S·τ = 2SR/c → R = c·f_b / (2S), S = chirp slope."
+   },
+   {
+    "q": "Range–velocity map?",
+    "a": "2-D map of echo power over range and velocity; peaks are targets; same range but different velocity separates."
+   },
+   {
+    "q": "Range and velocity resolution?",
+    "a": "ΔR = c / (2B). Δv = λ / (2·T_obs)."
+   },
+   {
+    "q": "One radar limitation of Doppler?",
+    "a": "It measures only the radial velocity component."
+   }
+  ]
+ },
+ "l15": {
+  "title": "L15 · ISAC",
+  "cards": [
+   {
+    "q": "What is ISAC?",
+    "a": "Integrated sensing and communication: shared radio resources deliver data and sense targets; sensing in turn helps communication."
+   },
+   {
+    "q": "Why reuse communication infrastructure for sensing?",
+    "a": "Base stations are already everywhere; dedicated radar sites are costly to deploy and maintain."
+   },
+   {
+    "q": "Radar vs ISAC main limitation?",
+    "a": "Radar: cost of separate equipment.\nISAC: shared service constraints and sensing upgrades."
+   },
+   {
+    "q": "Four radio resources to share?",
+    "a": "Time, bandwidth, transmit power, direction (beams)."
+   },
+   {
+    "q": "Time vs frequency vs spatial division?",
+    "a": "Time: take turns in one band. Frequency: split the band at once. Spatial: different beams at the same time and frequency."
+   },
+   {
+    "q": "Communication vs sensing metrics?",
+    "a": "Comms: data rate, reliability. Sensing: detection probability, position error."
+   },
+   {
+    "q": "Separate vs shared transmission?",
+    "a": "Separate: dedicated sensing signal (flexible, extra resources). Shared: one data signal for both (no extra Tx, depends on coverage)."
+   },
+   {
+    "q": "Communication vs sensing waveform example?",
+    "a": "Comms: QPSK (4 phases, 2 bits/symbol). Sensing: chirp (frequency sweep, wide bandwidth)."
+   },
+   {
+    "q": "Channel at one frequency?",
+    "a": "A complex number h: y = h·x + n. Recover x̂ = y/h; to hit target power, P_tx = P_target / |h|²."
+   },
+   {
+    "q": "Pilot-based channel estimation?",
+    "a": "Send a known pilot x; estimate ĥ = y/x; device feeds back; BS adapts. Costs airtime (overhead)."
+   },
+   {
+    "q": "How does sensing help beam search?",
+    "a": "A sensed position suggests the beam to try first, cutting tests (81–95% fewer; radar shortlist 5 of 64 beams)."
+   },
+   {
+    "q": "Blockage prediction?",
+    "a": "Sense approaching obstacles and switch paths before the link drops (> 90% accuracy ~1 s ahead at 60 GHz)."
+   }
+  ]
+ },
+ "l16": {
+  "title": "L16 · Networking for IoT I",
+  "cards": [
+   {
+    "q": "WPAN, WLAN, WNAN, WWAN examples?",
+    "a": "WPAN: Bluetooth. WLAN: Wi-Fi. WNAN: utility meter → collector. WWAN: cellular."
+   },
+   {
+    "q": "Peak data rate vs achievable rate?",
+    "a": "Peak rate and max range are different operating points; check the rate at your actual distance."
+   },
+   {
+    "q": "Licensed vs licence-exempt spectrum?",
+    "a": "Licensed: regulator permission (cellular). Licence-exempt: shared ISM bands (Wi-Fi, BLE, LoRa)."
+   },
+   {
+    "q": "BPSK vs QPSK bits per symbol?",
+    "a": "BPSK: 2 phases → 1 bit. QPSK: 4 phases → 2 bits."
+   },
+   {
+    "q": "BLE modulation?",
+    "a": "GFSK: Gaussian-smoothed frequency-shift keying."
+   },
+   {
+    "q": "Antenna size vs frequency?",
+    "a": "Size ∝ wavelength λ = c/f (≈ λ/2 or λ/4). Higher frequency → smaller antennas → massive MIMO."
+   },
+   {
+    "q": "Why array spacing ≤ λ/2?",
+    "a": "Keeps the phase step within ±π so different angles give different steering vectors (no ambiguity)."
+   },
+   {
+    "q": "BLE channels?",
+    "a": "40 channels × 2 MHz at 2.4 GHz; 3 advertising (37/38/39 at 2402/2426/2480 MHz) + 37 data channels."
+   },
+   {
+    "q": "Why frequency hopping and AFH?",
+    "a": "Coexist with Wi-Fi; AFH excludes persistently bad channels from the hop set."
+   },
+   {
+    "q": "CSA#1 hop from ch 35 with hop 5?",
+    "a": "(35 + 5) mod 37 = 3."
+   },
+   {
+    "q": "BLE connection setup packets?",
+    "a": "Advertiser sends ADV_IND; initiator replies CONNECT_REQ on the same channel."
+   },
+   {
+    "q": "GAP vs GATT?",
+    "a": "GAP: discovery, connection, broadcasting (control plane).\nGATT: organises and exchanges data (services, characteristics)."
+   },
+   {
+    "q": "Notification vs indication?",
+    "a": "Both server-initiated. Notification: no confirmation. Indication: client confirms."
+   }
+  ]
+ },
+ "l17": {
+  "title": "L17 · Networking for IoT II",
+  "cards": [
+   {
+    "q": "Roles of ATT, SMP, L2CAP, HCI?",
+    "a": "ATT: read/write/notify attributes. SMP: pairing and keys. L2CAP: logical channels. HCI: host ↔ controller interface."
+   },
+   {
+    "q": "Little-endian: how is handle 0x8005 sent?",
+    "a": "05 80 (low byte first)."
+   },
+   {
+    "q": "ATT opcodes: Read Req/Rsp, Write Req/Rsp, Notification?",
+    "a": "0x0A / 0x0B, 0x12 / 0x13, 0x1B."
+   },
+   {
+    "q": "Enable notifications on CCCD 0x8003?",
+    "a": "Write Request: 12 03 80 01 00 (value 0x0001)."
+   },
+   {
+    "q": "Decode notification 1B 02 80 00 48?",
+    "a": "Handle 0x8002 (Heart Rate Measurement), flags 0x00, value 0x48 = 72 bpm."
+   },
+   {
+    "q": "LTK vs session key; bonding?",
+    "a": "Pairing makes a Long Term Key; each connection derives a session key from it. Bonding saves the LTK for reconnects."
+   },
+   {
+    "q": "L2CAP CIDs for ATT and SMP?",
+    "a": "ATT 0x0004, SMP 0x0006. Header = 2-byte length + 2-byte CID."
+   },
+   {
+    "q": "Why use a mesh?",
+    "a": "Extended range with short hops; redundancy and self-healing; flexible deployment."
+   },
+   {
+    "q": "Bluetooth Mesh managed flooding?",
+    "a": "Relays rebroadcast; TTL decrements per hop; nodes ignore copies already seen."
+   },
+   {
+    "q": "Hops sharing one channel: throughput?",
+    "a": "1 hop → 1, 2 hops → ½, 3 hops → ⅓."
+   },
+   {
+    "q": "Link ETX formula?",
+    "a": "ETX = 1 / (d_f × d_r): data and ACK delivery ratios. Route ETX = sum of link ETX."
+   },
+   {
+    "q": "Link ETT formula and why?",
+    "a": "ETT = ETX × S/B: adds bit rate so it estimates airtime per delivered packet."
+   },
+   {
+    "q": "A–B–C vs A–D–C example: ETX vs ETT pick?",
+    "a": "ETX: A–B–C (3.00 vs 3.92). ETT: A–D–C (94 µs vs 144 µs)."
+   }
+  ]
+ },
+ "l18": {
+  "title": "L18 · RFID",
+  "cards": [
+   {
+    "q": "Passive vs semi-passive vs active tags?",
+    "a": "Passive: harvests reader energy, modulates its signal. Semi-passive: battery for circuits, backscatter. Active: battery-powered transmitter."
+   },
+   {
+    "q": "LF/HF coupling vs UHF coupling?",
+    "a": "LF/HF: magnetic near-field (cm). UHF: radiated far-field (metres)."
+   },
+   {
+    "q": "Load modulation?",
+    "a": "Tag switches its load; via mutual inductance the reader coil current changes, encoding bits."
+   },
+   {
+    "q": "UHF backscatter?",
+    "a": "Reader sends a continuous wave; the tag switches antenna load to reflect two levels."
+   },
+   {
+    "q": "Query tree algorithm?",
+    "a": "Query an ID prefix; on collision extend it by one bit and query both branches."
+   },
+   {
+    "q": "EPC Gen2 inventory steps?",
+    "a": "Query(Q) → tag replies RN16 in a random slot → reader ACKs RN16 → tag sends EPC → QueryRep."
+   },
+   {
+    "q": "Slots per Gen2 round?",
+    "a": "K = 2^Q."
+   },
+   {
+    "q": "Slot efficiency formula?",
+    "a": "E = N·p·(1 − p)^(N−1), p = 1/K: probability a slot has exactly one reply."
+   },
+   {
+    "q": "Optimal K and limiting efficiency?",
+    "a": "K = N, E = (1 − 1/N)^(N−1) → 1/e ≈ 36.8%."
+   },
+   {
+    "q": "4 tags, 4 slots: expected E?",
+    "a": "4 × ¼ × (¾)³ ≈ 42.2%."
+   },
+   {
+    "q": "Battery-free light sensor?",
+    "a": "A photoresistor changes the tag's backscatter with light level; the reader infers intensity."
+   },
+   {
+    "q": "How does Caraoke count colliding toll tags?",
+    "a": "Each tag's oscillator has its own carrier frequency offset; the FFT shows one peak per tag."
+   }
+  ]
+ },
+ "l19": {
+  "title": "L19 · Cloud & On-Device AI I",
+  "cards": [
+   {
+    "q": "Why use ML for tap detection instead of rules?",
+    "a": "Taps vary across users and wearing positions; a model trained on labelled examples covers that variation."
+   },
+   {
+    "q": "Raw accelerometer data rate (100 Hz, 3 axes, 2 B)?",
+    "a": "600 B/s."
+   },
+   {
+    "q": "Cloud vs on-device vs hybrid inference?",
+    "a": "Cloud: model too big for the device. On-device: offline / low latency. Hybrid: infer locally, upload selected events."
+   },
+   {
+    "q": "Battery life rule of thumb?",
+    "a": "Hours ≈ battery energy (Wh) ÷ average power (W)."
+   },
+   {
+    "q": "TinyML power target?",
+    "a": "About 1 mW average for always-on sensing."
+   },
+   {
+    "q": "Model must fit where?",
+    "a": "Firmware + model in flash; input window and activations in RAM."
+   },
+   {
+    "q": "Quantise w = 0.063 with scale 0.01?",
+    "a": "0.063/0.01 = 6.3 → code 6 → 0.060. Error 0.003."
+   },
+   {
+    "q": "FP32 vs int8 size?",
+    "a": "4 bytes vs 1 byte per weight → 4× smaller."
+   },
+   {
+    "q": "What is QAT?",
+    "a": "Quantisation-aware training: simulate int8 rounding in training, keep full-precision updates, then export int8."
+   },
+   {
+    "q": "Weight vs structured pruning?",
+    "a": "Weight: zero small weights (array stays the same size). Structured: remove whole neurons/channels → smaller dense layer."
+   },
+   {
+    "q": "Knowledge distillation loss?",
+    "a": "Label loss + λ × distillation loss (student vs teacher probabilities). Only the student updates."
+   },
+   {
+    "q": "Deployment pipeline on the MCU?",
+    "a": "Convert to .tflite → embed and flash → LiteRT Micro: allocate tensors, fill input, invoke, read output → threshold → act."
+   }
+  ]
+ },
+ "l20": {
+  "title": "L20 · Cloud & On-Device AI II",
+  "cards": [
+   {
+    "q": "Why not upload raw sensor data for training?",
+    "a": "Bandwidth cost, and it exposes personal sensor traces to the server."
+   },
+   {
+    "q": "FL vs FD vs SL: what is exchanged?",
+    "a": "FL: model weights. FD: prediction scores. SL: cut-layer activations and gradients."
+   },
+   {
+    "q": "One federated learning round?",
+    "a": "Server sends weights → clients train locally → upload weights → server averages → repeat."
+   },
+   {
+    "q": "FedAvg weighting?",
+    "a": "w = Σ (n_k / n)·w_k: clients with more samples count more. 20 vs 80 windows → 20% / 80%."
+   },
+   {
+    "q": "IID vs non-IID?",
+    "a": "IID: every client's data from the same distribution. Non-IID: different mixes per client, which hurts FL accuracy."
+   },
+   {
+    "q": "Effect of more local steps per round?",
+    "a": "Fewer communication rounds, but more divergence on non-IID data."
+   },
+   {
+    "q": "What does a federated distillation summary contain?",
+    "a": "Per true label, the device's average class scores (e.g. Walking → 10/80/10%)."
+   },
+   {
+    "q": "FD teacher for Watch C (Walking) from A 10/80/10 and B 20/70/10?",
+    "a": "Average: 15/75/10%."
+   },
+   {
+    "q": "FD vs FL communication and accuracy?",
+    "a": "FD sends far fewer bits but reached lower accuracy in the slide experiment."
+   },
+   {
+    "q": "Split learning forward/backward?",
+    "a": "Device sends cut activations; server computes loss (needs labels) and returns the gradient at the cut."
+   },
+   {
+    "q": "What sets split learning traffic?",
+    "a": "Activation size × batch size, at every training step."
+   },
+   {
+    "q": "Straggler handling in parallel SL?",
+    "a": "Average-pool features of the same label from ready devices; federated split distillation sends teacher scores to the late device."
+   }
+  ]
+ }
+}

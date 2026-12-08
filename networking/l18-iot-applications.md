@@ -193,6 +193,12 @@ Smart-city services usually need separate sensors: **traffic counts**, **red-lig
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l18" %}
+
 ## Check yourself
 
 <details markdown="block">

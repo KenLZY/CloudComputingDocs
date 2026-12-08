@@ -234,6 +234,12 @@ The ESP32 has **3 × UART, 2 × I²C, 4 × SPI**. Full details in [L3](l03-embed
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l02" %}
+
 ## Check yourself
 
 <details markdown="block">

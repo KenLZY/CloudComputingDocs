@@ -281,6 +281,12 @@ Tune the **threshold** on validation data to balance **missed taps vs false aler
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l19" %}
+
 ## Check yourself
 
 <details markdown="block">

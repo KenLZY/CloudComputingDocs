@@ -263,6 +263,12 @@ $$ \text{duty cycle} = \frac{t_{\text{on}}}{T},\qquad V_{\text{out}} = V_{\text{
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l03" %}
+
 ## Check yourself
 
 <details markdown="block">

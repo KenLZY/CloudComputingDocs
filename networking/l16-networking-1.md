@@ -248,6 +248,12 @@ ESP32: TX and RX draw far more current than sleep modes, so keep the radio off a
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l16" %}
+
 ## Check yourself
 
 <details markdown="block">

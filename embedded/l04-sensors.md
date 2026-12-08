@@ -169,6 +169,12 @@ With $$ \alpha $$ close to 1 (e.g. 0.98), the gyro dominates short-term changes 
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l04" %}
+
 ## Check yourself
 
 <details markdown="block">

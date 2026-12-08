@@ -243,6 +243,12 @@ Different tasks need different scales: military ground surveillance (metres over
 
 ---
 
+## Flashcards
+
+Flip through the key facts from this lecture. Mark each card **Got it** or **Again**; the round ends when you know them all.
+
+{% include flashcards.html decks="l14" %}
+
 ## Check yourself
 
 <details markdown="block">
