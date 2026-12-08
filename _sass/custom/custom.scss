@@ -169,3 +169,82 @@ html[data-theme="dark"] .fc-widget {
 .fc-done[hidden], .fc-card[hidden], .fc-controls[hidden] { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) { .fc-inner { transition: none; } }
+
+// ---------- "On this page" pane ----------
+.otp { display: none; }
+
+@media (min-width: 80rem) {
+  // give the page room for a third column
+  .main { max-width: none; }
+  .has-otp .main-content-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 14rem;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .has-otp .main-content-wrap > .breadcrumb-nav,
+  .has-otp .main-content-wrap > .main-content { grid-column: 1; }
+  .has-otp .main-content-wrap > .main-content { max-width: 56rem; }
+  .has-otp .otp {
+    display: flex;
+    flex-direction: column;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    border-left: 1px solid $border-color;
+    padding-left: 1rem;
+  }
+  // the collapsible in-page table of contents is redundant next to the pane
+  .has-otp .main-content details:has(> summary.text-delta) { display: none; }
+}
+
+.otp-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $grey-dk-000;
+  margin-bottom: 0.6rem;
+}
+.otp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+}
+.otp-list .otp-item { margin: 0; padding: 0; }
+.otp-list .otp-item::before { content: none !important; }
+.otp-list a {
+  display: block;
+  padding: 0.28rem 0.5rem 0.28rem 0.6rem;
+  margin-left: -1.05rem;
+  border-left: 2px solid transparent;
+  color: $grey-dk-100;
+  text-decoration: none;
+  border-radius: 0 4px 4px 0;
+}
+.otp-list .otp-h3 a { padding-left: 1.5rem; font-size: 0.95em; }
+.otp-list a:hover { color: $link-color; }
+.otp-list .is-parent > a { color: $body-heading-color; font-weight: 600; }
+.otp-list .is-active > a {
+  color: $link-color;
+  font-weight: 600;
+  border-left-color: $link-color;
+  background: rgba(114, 83, 237, 0.08);
+}
+.otp-top {
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: $grey-dk-000 !important;
+  text-decoration: none !important;
+}
+html[data-theme="dark"] .otp-list a { color: #b5b0c2; }
+html[data-theme="dark"] .otp-list .is-parent > a { color: #f0eef5; }
+html[data-theme="dark"] .otp-list .is-active > a { color: #a58df7; border-left-color: #a58df7; background: rgba(165, 141, 247, 0.12); }
+html[data-theme="dark"] .otp { border-left-color: #44434d; }
